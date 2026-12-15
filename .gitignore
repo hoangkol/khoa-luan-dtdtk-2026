@@ -1,4 +1,4 @@
-﻿# Chỉ đăng web + file khóa luận PDF; giữ riêng tư các tài liệu cá nhân
+﻿# Chỉ đăng web + file khóa luận & đề tài CS PDF; giữ riêng tư các tài liệu cá nhân
 /*
 !/index.html
 !/.gitignore
@@ -9,3 +9,8 @@
 !/portrait.jpg
 !/fonts/
 !/stats.html
+!/cs2025.html
+!/stats-cs2025.html
+!/web trung bay de tai cs ttn 2025/
+/web trung bay de tai cs ttn 2025/*
+!/web trung bay de tai cs ttn 2025/hoanglenguyen-nckh-nhiemkhuanhuyet-final.pdf

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Thống kê tương tác · Đề tài cơ sở 2025 &amp; Khóa luận 2026</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>
+  (function(){
+    try{
+      localStorage.setItem('nostat','1');
+      if(localStorage.getItem('theme')==='dark') document.documentElement.classList.add('dark');
+    }catch(e){}
+  })();
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f4ef; --bg-elev: #ffffff; --bg-soft: #ede9e0;
+    --ink: #171614; --mute: #5c574f; --line: rgba(23,22,20,.11);
+    --c1: #1d4ed8; --c2: #dc2626; --c3: #0d9488; --c4: #d97706;
+  }
+  .dark {
+    --bg: #111110; --bg-elev: #1b1a18; --bg-soft: #252320;
+    --ink: #f3f1ec; --mute: #a6a096; --line: rgba(243,241,236,.12);
+    --c1: #60a5fa; --c2: #f87171; --c3: #2dd4bf; --c4: #fbbf24;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; transition: background .3s, color .3s; }
+  .font-display { font-family: 'Fraunces', Georgia, serif; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .mute { color: var(--mute); }
+  .card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 22px; padding: 1.35rem; box-shadow: 0 4px 18px -10px rgba(0,0,0,.1); }
+  .tab-btn { padding: .5rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 700; border: 1px solid var(--line); background: var(--bg-elev); color: var(--mute); cursor: pointer; transition: all .2s; min-height: 40px; }
+  .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .ctrl-btn { padding: .45rem .9rem; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink); cursor: pointer; min-height: 38px; display: inline-flex; align-items: center; gap: .4rem; }
+  .track { height: 7px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; margin-top: 6px; }
+  .fill { height: 100%; border-radius: 999px; transition: width .6s ease; }
+</style>
+</head>
+<body class="min-h-screen px-4 sm:px-6 py-6 sm:py-10">
+<div class="max-w-5xl mx-auto">
+
+  <!-- Header -->
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+      <a href="cs2025.html" class="ctrl-btn">← Về Đề tài cơ sở 2025</a>
+      <a href="index.html" class="ctrl-btn">Khóa luận 2026</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="refreshBtn" class="ctrl-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        Làm mới
+      </button>
+      <button id="autoBtn" class="ctrl-btn" aria-pressed="true">Tự động: Bật (30s)</button>
+      <button id="themeBtn" class="ctrl-btn" aria-label="Đổi giao diện">Sáng / Tối</button>
+    </div>
+  </div>
+
+  <!-- Title + Project Switcher -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">Thống kê tương tác</h1>
+      <p class="mute text-sm mt-1.5">Ẩn danh · không cookie · trình duyệt này đã được đánh dấu <code class="px-1.5 py-0.5 rounded text-xs" style="background:var(--bg-soft)">nostat</code> · <span id="upd">đang tải…</span></p>
+    </div>
+    <div class="flex gap-2" role="tablist" aria-label="Chọn dự án">
+      <button class="tab-btn active" data-ns="hoangkol-cs2025" role="tab" aria-selected="true">Đề tài cơ sở 2025</button>
+      <button class="tab-btn" data-ns="hoangkol-khoaluan2026" role="tab" aria-selected="false">Khóa luận 2026</button>
+    </div>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6">
+    <div class="card">
+      <div class="text-xs font-bold mute">Lượt xem trang</div>
+      <div class="font-display font-extrabold text-4xl mt-2 tabular" id="kViews" style="color:var(--c1)">–</div>
+    </div>
+    <div class="card">
+      <div class="text-xs font-bold mute">Khách (ước tính)</div>
+      <div class="font-display font-extrabold text-4xl mt-2 tabular" id="kVisitors" style="color:var(--c2)">–</div>
+    </div>
+    <div class="card">
+      <div class="text-xs font-bold mute" id="reachLabel">Cuộn đến Tác giả</div>
+      <div class="font-display font-extrabold text-4xl mt-2 tabular" id="kReach" style="color:var(--c3)">–</div>
+      <div class="text-xs mute mt-1 tabular" id="kReachPct"></div>
+    </div>
+    <div class="card">
+      <div class="text-xs font-bold mute">Mở / Tải PDF</div>
+      <div class="font-display font-extrabold text-3xl sm:text-4xl mt-2 tabular" id="kPdf" style="color:var(--c4)">–</div>
+    </div>
+  </div>
+
+  <!-- Interactive Charts Row -->
+  <div class="grid md:grid-cols-2 gap-4 mt-4">
+    <div class="card">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display font-bold text-lg">Thiết bị truy cập</h2>
+        <span class="text-xs mute tabular" id="devTotal"></span>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 items-center mt-3">
+        <div class="h-44"><canvas id="chDev"></canvas></div>
+        <div id="devList" class="space-y-2.5 text-xs"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display font-bold text-lg">Nguồn truy cập</h2>
+        <span class="text-xs mute tabular" id="refTotal"></span>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 items-center mt-3">
+        <div class="h-44"><canvas id="chRef"></canvas></div>
+        <div id="refList" class="space-y-2.5 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reach & Actions Bar Chart -->
+  <div class="card mt-4">
+    <h2 class="font-display font-bold text-lg">Mức độ cuộn trang &amp; hành động tương tác</h2>
+    <p class="text-xs mute mt-0.5">Theo dõi tỷ lệ người đọc cuộn qua từng phần và bấm vào tài liệu PDF / liên hệ.</p>
+    <div class="h-60 mt-4"><canvas id="chActions"></canvas></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var NS = 'hoangkol-cs2025';
+  var autoRefresh = true;
+  var timer = null;
+  var charts = [];
+  var lastData = null;
+  var loadSeq = 0;
+  var activeCtrl = null;
+  var memCache = {};
+
+  var PROJECTS = {
+    'hoangkol-cs2025': {
+      reachKeys: ['reach_pinboard', 'reach_phuong_phap', 'reach_tac_gia'],
+      reachNames: ['Pinboard số liệu', 'Phương pháp', 'Nhóm nghiên cứu'],
+      mainReach: 'reach_tac_gia',
+      mainReachLabel: 'Cuộn đến Nhóm NC'
+    },
+    'hoangkol-khoaluan2026': {
+      reachKeys: ['reach_quy_trinh', 'reach_ket_qua', 'reach_ket_luan'],
+      reachNames: ['Quy trình', 'Kết quả', 'Kết luận / tác giả'],
+      mainReach: 'reach_ket_qua',
+      mainReachLabel: 'Đọc đến Kết quả'
+    }
+  };
+
+  function css(n){ return getComputedStyle(root).getPropertyValue(n).trim(); }
+  function fmt(n){ return n == null ? '–' : Number(n).toLocaleString('vi-VN'); }
+
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    root.classList.toggle('dark');
+    try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch(e){}
+    if(lastData) renderCharts(lastData);
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      NS = btn.dataset.ns;
+      document.querySelectorAll('.tab-btn').forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      load();
+    });
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', function(){ delete memCache[NS]; load(); });
+  var autoBtn = document.getElementById('autoBtn');
+  autoBtn.addEventListener('click', function(){
+    autoRefresh = !autoRefresh;
+    autoBtn.textContent = autoRefresh ? 'Tự động: Bật (30s)' : 'Tự động: Tắt';
+    autoBtn.setAttribute('aria-pressed', autoRefresh ? 'true' : 'false');
+    resetTimer();
+  });
+
+  function resetTimer(){
+    if(timer) clearInterval(timer);
+    if(autoRefresh) timer = setInterval(load, 30000);
+  }
+
+  function get(ns, k, signal, attempt){
+    return fetch('https://abacus.jasoncameron.dev/get/' + ns + '/' + k, { signal: signal })
+      .then(function(r){
+        if(r.status === 429 && (attempt || 0) < 2){
+          return new Promise(function(res){ setTimeout(res, 450 * ((attempt || 0) + 1)); })
+            .then(function(){ return signal.aborted ? null : get(ns, k, signal, (attempt || 0) + 1); });
+        }
+        return r.ok ? r.json() : { value: 0 };
+      })
+      .then(function(j){ return j ? (j.value || 0) : null; })
+      .catch(function(){ return null; });
+  }
+
+  function fetchBatched(ns, keys, seq, signal){
+    var results = new Array(keys.length);
+    var idx = 0;
+    function nextBatch(){
+      if(seq !== loadSeq || signal.aborted) return Promise.resolve(null);
+      if(idx >= keys.length) return Promise.resolve(results);
+      var start = idx;
+      var slice = keys.slice(start, start + 3);
+      idx += 3;
+      return Promise.all(slice.map(function(k, j){
+        return get(ns, k, signal, 0).then(function(v){ results[start + j] = v; });
+      })).then(function(){
+        if(signal.aborted || seq !== loadSeq) return null;
+        if(idx < keys.length) return new Promise(function(res){ setTimeout(res, 180); }).then(nextBatch);
+        return results;
+      });
+    }
+    return nextBatch();
+  }
+
+  function renderList(elId, items, total){
+    document.getElementById(elId).innerHTML = items.map(function(it){
+      var pct = total ? Math.round(it[1] / total * 100) : 0;
+      return '<div><div class="flex justify-between"><span>' + it[0] + '</span><b class="tabular">' + fmt(it[1]) + ' (' + pct + '%)</b></div>' +
+             '<div class="track"><div class="fill" style="width:' + pct + '%;background:' + it[2] + '"></div></div></div>';
+    }).join('');
+  }
+
+  function renderCharts(d){
+    if(typeof Chart === 'undefined') return;
+    charts.forEach(function(c){ c.destroy(); });
+    charts = [];
+    var c1 = css('--c1'), c2 = css('--c2'), c3 = css('--c3'), c4 = css('--c4');
+    var ink = css('--ink'), mute = css('--mute'), line = css('--line'), elev = css('--bg-elev');
+    Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
+    Chart.defaults.color = mute;
+    var tip = { backgroundColor: ink, titleColor: elev, bodyColor: elev, padding: 10, cornerRadius: 10 };
+
+    var devItems = [['Điện thoại', d.dev_mobile, c1], ['Máy tính bảng', d.dev_tablet, c4], ['Máy tính', d.dev_desktop, c3]];
+    var dt = d.dev_mobile + d.dev_tablet + d.dev_desktop;
+    document.getElementById('devTotal').textContent = 'Tổng: ' + fmt(dt);
+    renderList('devList', devItems, dt);
+
+    charts.push(new Chart(document.getElementById('chDev'), {
+      type: 'doughnut',
+      data: { labels: devItems.map(function(x){return x[0];}), datasets: [{ data: devItems.map(function(x){return x[1];}), backgroundColor: [c1, c4, c3], borderColor: elev, borderWidth: 3 }] },
+      options: { cutout: '66%', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: tip } }
+    }));
+
+    var refItems = [['Trực tiếp / Chia sẻ', d.ref_direct, c1], ['Tìm kiếm', d.ref_search, c3], ['Mạng xã hội', d.ref_social, c2], ['Khác', d.ref_other, c4]];
+    var rt = d.ref_direct + d.ref_search + d.ref_social + d.ref_other;
+    document.getElementById('refTotal').textContent = 'Tổng: ' + fmt(rt);
+    renderList('refList', refItems, rt);
+
+    charts.push(new Chart(document.getElementById('chRef'), {
+      type: 'doughnut',
+      data: { labels: refItems.map(function(x){return x[0];}), datasets: [{ data: refItems.map(function(x){return x[1];}), backgroundColor: [c1, c3, c2, c4], borderColor: elev, borderWidth: 3 }] },
+      options: { cutout: '66%', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: tip } }
+    }));
+
+    var cfg = PROJECTS[NS];
+    var actLabels = cfg.reachNames.concat(['Mở PDF', 'Tải PDF', 'Bấm gọi', 'Gửi email', 'Bật Dark mode']);
+    var actVals = cfg.reachKeys.map(function(k){ return d[k] || 0; }).concat([d.pdf_open, d.pdf_download, d.click_call, d.click_mail, d.theme_dark]);
+    var actCols = [c1, c1, c1, c2, c2, c3, c3, c4];
+
+    charts.push(new Chart(document.getElementById('chActions'), {
+      type: 'bar',
+      data: { labels: actLabels, datasets: [{ data: actVals, backgroundColor: actCols, borderRadius: 8, barPercentage: 0.55 }] },
+      options: {
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: line }, border: { display: false } }, x: { grid: { display: false } } },
+        plugins: { legend: { display: false }, tooltip: tip }
+      }
+    }));
+  }
+
+  function applyData(d, cfg){
+    lastData = d;
+    document.getElementById('kViews').textContent = fmt(d.views);
+    document.getElementById('kVisitors').textContent = fmt(d.visitors);
+    document.getElementById('reachLabel').textContent = cfg.mainReachLabel;
+    var mr = d[cfg.mainReach] || 0;
+    document.getElementById('kReach').textContent = fmt(mr);
+    document.getElementById('kReachPct').textContent = d.views ? Math.round(mr / d.views * 100) + '% lượt xem' : '';
+    document.getElementById('kPdf').textContent = fmt(d.pdf_open) + ' / ' + fmt(d.pdf_download);
+    renderCharts(d);
+  }
+
+  function load(){
+    var seq = ++loadSeq;
+    if(activeCtrl) try{ activeCtrl.abort(); }catch(e){}
+    activeCtrl = typeof AbortController !== 'undefined' ? new AbortController() : { aborted: false, abort: function(){ this.aborted = true; } };
+    var nsNow = NS;
+    var cfg = PROJECTS[nsNow];
+    var cached = memCache[nsNow];
+    if(cached && (Date.now() - cached.ts < 25000)){
+      applyData(cached.data, cfg);
+      document.getElementById('upd').textContent = 'cập nhật lúc ' + cached.time;
+      return;
+    }
+    var keys = ['views','visitors','dev_mobile','dev_tablet','dev_desktop','ref_direct','ref_search','ref_social','ref_other','pdf_open','pdf_download','click_call','click_mail','theme_dark'].concat(cfg.reachKeys);
+    document.getElementById('upd').textContent = 'đang tải…';
+    fetchBatched(nsNow, keys, seq, activeCtrl.signal || activeCtrl).then(function(vals){
+      if(!vals || seq !== loadSeq) return;
+      if(vals.every(function(x){ return x === null; })){
+        document.getElementById('upd').innerHTML = '<span style="color:var(--c2);font-weight:700">Không kết nối được dịch vụ đếm Abacus</span>';
+        return;
+      }
+      var d = {};
+      keys.forEach(function(k, i){ d[k] = vals[i] || 0; });
+      var t = new Date().toLocaleTimeString('vi-VN');
+      memCache[nsNow] = { data: d, ts: Date.now(), time: t };
+      applyData(d, cfg);
+      document.getElementById('upd').textContent = 'cập nhật lúc ' + t;
+    });
+  }
+
+  load();
+  resetTimer();
+})();
+</script>
+</body>
+</html>
