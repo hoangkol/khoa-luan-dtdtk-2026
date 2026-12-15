@@ -121,25 +121,25 @@
         <div><span class="block text-[11px] uppercase tracking-widest">Trường</span><b style="color:var(--ink)">ĐH Tây Nguyên · Khoa Y Dược</b></div>
       </div>
     </div>
-    <div class="lg:col-span-5 relative h-[360px] sm:h-[420px]" id="heroCards">
+    <div class="lg:col-span-5 relative h-[430px] sm:h-[470px] mb-6" id="heroCards">
       <div class="glass tilt absolute right-0 top-0 w-[78%] p-7" data-float="14">
         <div class="eyebrow">Tỷ lệ hiện mắc</div>
         <div class="num text-[clamp(4rem,9vw,6.5rem)] mt-2" style="color:var(--c1)"><span class="count" data-to="27.2" data-dec="1">0</span><span class="text-[.5em]">%</span></div>
         <div class="mute text-sm mt-2">KTC 95%: 21,5% – 32,9%</div>
       </div>
-      <div class="glass tilt absolute left-0 top-[44%] w-[56%] p-5" data-float="-12">
+      <div class="glass tilt absolute left-0 top-[40%] w-[58%] p-5" data-float="-12">
         <div class="eyebrow" style="color:var(--c2)">Cỡ mẫu</div>
         <div class="num text-5xl mt-1"><span class="count" data-to="239">0</span></div>
         <div class="mute text-sm mt-1">thai phụ · OGTT 75 g</div>
       </div>
-      <div class="glass tilt absolute right-3 bottom-0 w-[50%] p-5" data-float="10">
+      <div class="glass tilt absolute right-0 bottom-0 w-[56%] p-5" data-float="10">
         <div class="eyebrow" style="color:var(--c3)">Yếu tố độc lập</div>
         <div class="num text-5xl mt-1"><span class="count" data-to="3">0</span></div>
         <div class="mute text-sm mt-1">tuổi · chiều cao · tăng huyết áp</div>
       </div>
     </div>
   </div>
-  <a href="#boi-canh" class="absolute bottom-6 left-1/2 -translate-x-1/2 mute text-xs tracking-[.3em] uppercase flex flex-col items-center gap-2">Cuộn xuống<span class="block w-px h-8" style="background:linear-gradient(var(--c1),transparent)"></span></a>
+  <a href="#boi-canh" class="hidden xl:flex absolute bottom-3 left-1/2 -translate-x-1/2 mute text-xs tracking-[.3em] uppercase flex flex-col items-center gap-2">Cuộn xuống<span class="block w-px h-8" style="background:linear-gradient(var(--c1),transparent)"></span></a>
 </section>
 
 <div class="overflow-hidden py-4 border-y" style="border-color:var(--line)">
@@ -272,10 +272,10 @@
       <div class="md:col-span-5 grid grid-cols-2 gap-4">
         <div class="glass tilt reveal p-6 col-span-2">
           <div class="eyebrow">Cấu trúc mẫu</div>
-          <div class="grid grid-cols-3 gap-3 mt-3 text-center">
-            <div><div class="num text-4xl" style="color:var(--c1)"><span class="count" data-to="63.2" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">tuổi 25–34</div></div>
-            <div><div class="num text-4xl" style="color:var(--c2)"><span class="count" data-to="60.3" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">ở đô thị</div></div>
-            <div><div class="num text-4xl" style="color:var(--c3)"><span class="count" data-to="60.3" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">BMI bình thường</div></div>
+          <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+            <div><div class="num text-2xl sm:text-4xl" style="color:var(--c1)"><span class="count" data-to="63.2" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">tuổi 25–34</div></div>
+            <div><div class="num text-2xl sm:text-4xl" style="color:var(--c2)"><span class="count" data-to="60.3" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">ở đô thị</div></div>
+            <div><div class="num text-2xl sm:text-4xl" style="color:var(--c3)"><span class="count" data-to="60.3" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">BMI bình thường</div></div>
           </div>
           <div class="text-xs mute mt-4">Trung vị tuổi 30 (IQR 25–33) · chiều cao 157 cm · BMI nền 21 kg/m²</div>
         </div>
@@ -534,7 +534,7 @@
     ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle=o.ref;ctx.lineWidth=1.5;ctx.beginPath();
     var rx=x.getPixelForValue(1);ctx.moveTo(rx,chart.chartArea.top);ctx.lineTo(rx,chart.chartArea.bottom);ctx.stroke();ctx.restore();
     m.data.forEach(function(el,i){var px=x.getPixelForValue(o.or[i]);drawShape(ctx,o.types[i],px,el.y,8,o.colors[i],o.stroke);
-      ctx.save();ctx.fillStyle=o.text;ctx.font='700 12px "Plus Jakarta Sans"';ctx.textAlign='center';ctx.fillText('OR '+fmt(o.or[i],2),px,el.y-16);ctx.restore();});
+      ctx.save();ctx.fillStyle=o.text;ctx.font='700 12px "Plus Jakarta Sans"';ctx.textAlign='center';ctx.fillText('OR '+fmt(o.or[i],2),px,el.y+26);ctx.restore();});
   }};
 
   function buildCharts(animate){
