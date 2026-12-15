@@ -221,13 +221,13 @@
       if(seq !== loadSeq || signal.aborted) return Promise.resolve(null);
       if(idx >= keys.length) return Promise.resolve(results);
       var start = idx;
-      var slice = keys.slice(start, start + 3);
-      idx += 3;
+      var slice = keys.slice(start, start + 2);
+      idx += 2;
       return Promise.all(slice.map(function(k, j){
         return get(ns, k, signal, 0).then(function(v){ results[start + j] = v; });
       })).then(function(){
         if(signal.aborted || seq !== loadSeq) return null;
-        if(idx < keys.length) return new Promise(function(res){ setTimeout(res, 180); }).then(nextBatch);
+        if(idx < keys.length) return new Promise(function(res){ setTimeout(res, 240); }).then(nextBatch);
         return results;
       });
     }
@@ -327,7 +327,7 @@
       var t = new Date().toLocaleTimeString('vi-VN');
       memCache[nsNow] = { data: d, ts: Date.now(), time: t };
       applyData(d, cfg);
-      document.getElementById('upd').textContent = 'cập nhật lúc ' + t;
+      document.getElementById('upd').textContent = (d.views === 0 ? 'chưa có lượt truy cập công khai (trình duyệt này đang bật nostat) · ' : '') + 'cập nhật lúc ' + t;
     });
   }
 

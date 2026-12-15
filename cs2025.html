@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhiễm khuẩn huyết sơ sinh non tháng · Đề tài cơ sở Nguyễn Lê Hoàng 2025</title>
 <meta name="description" content="Đề tài NCKH cấp cơ sở (T2025-35SV): Đặc điểm cận lâm sàng ở trẻ sơ sinh non tháng bị nhiễm khuẩn huyết tại Bệnh viện Đa khoa Vùng Tây Nguyên — SV. Nguyễn Lê Hoàng, ĐH Tây Nguyên.">
-<meta name="theme-color" content="#f6f4ef">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d4ed8'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23f6f4ef'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#fbf8ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23fff'/%3E%3C/svg%3E">
 <script>
   (function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
 </script>
@@ -25,35 +25,49 @@
     }
   };
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
   :root {
-    --bg: #f6f4ef;
-    --bg-elev: #ffffff;
-    --bg-soft: #ede9e0;
-    --ink: #171614;
-    --mute: #5c574f;
-    --line: rgba(23, 22, 20, 0.11);
-    --c1: #1d4ed8; /* clinical cobalt */
-    --c2: #dc2626; /* crimson / alert */
-    --c3: #0d9488; /* emerald teal */
-    --c4: #d97706; /* amber ochre */
-    --pin-shadow: 0 2px 10px rgba(23, 22, 20, 0.04), 0 12px 28px -12px rgba(23, 22, 20, 0.10);
-    --pin-shadow-hover: 0 8px 24px rgba(23, 22, 20, 0.08), 0 22px 44px -14px rgba(23, 22, 20, 0.16);
+    --bg: #fbf8ff;
+    --bg-elev: rgba(255, 255, 255, 0.88);
+    --bg-solid: #ffffff;
+    --bg-soft: #f2ecff;
+    --ink: #1e1836;
+    --mute: #5c5478;
+    --line: rgba(99, 102, 241, 0.16);
+    --c1: #6366f1; /* electric indigo */
+    --c2: #f43f5e; /* vibrant rose */
+    --c3: #10b981; /* emerald mint */
+    --c4: #f59e0b; /* sunny amber */
+    --c5: #06b6d4; /* bright cyan */
+    --blob1: rgba(167, 139, 250, 0.42);
+    --blob2: rgba(251, 113, 133, 0.34);
+    --blob3: rgba(45, 212, 191, 0.34);
+    --blob4: rgba(251, 191, 36, 0.28);
+    --pin-shadow: 0 10px 30px -12px rgba(99, 102, 241, 0.16), 0 2px 10px rgba(30, 24, 54, 0.04);
+    --pin-shadow-hover: 0 22px 48px -14px rgba(244, 63, 94, 0.26), 0 8px 20px rgba(99, 102, 241, 0.14);
   }
   .dark {
-    --bg: #111110;
-    --bg-elev: #1b1a18;
-    --bg-soft: #252320;
-    --ink: #f3f1ec;
-    --mute: #a6a096;
-    --line: rgba(243, 241, 236, 0.12);
-    --c1: #60a5fa;
-    --c2: #f87171;
-    --c3: #2dd4bf;
+    --bg: #100e1c;
+    --bg-elev: rgba(26, 23, 44, 0.84);
+    --bg-solid: #1a172c;
+    --bg-soft: #262142;
+    --ink: #f5f2ff;
+    --mute: #b2aacf;
+    --line: rgba(167, 139, 250, 0.20);
+    --c1: #818cf8;
+    --c2: #fb7185;
+    --c3: #34d399;
     --c4: #fbbf24;
-    --pin-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    --pin-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --c5: #22d3ee;
+    --blob1: rgba(99, 102, 241, 0.28);
+    --blob2: rgba(244, 63, 94, 0.22);
+    --blob3: rgba(16, 185, 129, 0.20);
+    --blob4: rgba(245, 158, 11, 0.16);
+    --pin-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    --pin-shadow-hover: 0 24px 52px -14px rgba(129, 140, 248, 0.28);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -61,7 +75,7 @@
     background: var(--bg);
     color: var(--ink);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    transition: background .35s ease, color .35s ease;
+    transition: background .4s ease, color .4s ease;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
@@ -69,69 +83,84 @@
   .tabular { font-variant-numeric: tabular-nums; }
   .mute { color: var(--mute); }
 
+  /* Scroll progress bar */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 4px; width: 100%;
+    transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--c1), var(--c2), var(--c4), var(--c3));
+    z-index: 90;
+  }
+
+  /* Ambient colorful blobs */
+  .blob {
+    position: fixed; border-radius: 50%; filter: blur(90px);
+    z-index: -1; pointer-events: none; transition: background .5s ease;
+  }
+
+  /* Kinetic word mask */
+  .word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .05em .14em; margin: -.12em -.05em -.14em; }
+  .word { display: inline-block; will-change: transform; }
+  .grad-text {
+    background: linear-gradient(120deg, var(--c1), var(--c2) 55%, var(--c4));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
   /* Top bar */
   .topbar {
-    background: color-mix(in srgb, var(--bg-elev) 84%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: var(--bg-elev);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     border: 1px solid var(--line);
-    box-shadow: 0 8px 28px -14px rgba(0,0,0,.12);
+    box-shadow: 0 10px 30px -12px rgba(99, 102, 241, 0.18);
   }
   .nav-pill {
-    padding: .42rem .85rem;
-    border-radius: 999px;
-    font-size: .84rem;
-    font-weight: 600;
-    color: var(--mute);
-    white-space: nowrap;
-    transition: background .2s, color .2s;
+    padding: .42rem .85rem; border-radius: 999px; font-size: .84rem;
+    font-weight: 600; color: var(--mute); white-space: nowrap;
+    transition: background .25s, color .25s, transform .2s;
   }
   .nav-pill:hover { color: var(--ink); background: var(--bg-soft); }
-  .nav-pill.on { background: var(--ink); color: var(--bg); }
+  .nav-pill.on {
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    color: #fff;
+  }
 
   /* Theme toggle */
   .theme-btn {
-    width: 2.4rem; height: 2.4rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--bg-soft);
-    color: var(--ink);
-    display: grid; place-items: center;
-    cursor: pointer;
-    transition: transform .2s, background .2s;
+    width: 2.4rem; height: 2.4rem; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink);
+    display: grid; place-items: center; cursor: pointer;
+    transition: transform .25s, background .25s;
   }
-  .theme-btn:hover { transform: scale(1.06); }
+  .theme-btn:hover { transform: scale(1.08) rotate(12deg); }
 
-  /* Pinterest Filter Chips */
-  .filter-bar {
-    display: flex;
-    gap: .5rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: .25rem 0;
+  /* Marquee strip */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, rgba(99,102,241,.08), rgba(244,63,94,.08), rgba(16,185,129,.08));
   }
+  .marquee { display: flex; gap: 2.2rem; white-space: nowrap; animation: mq 30s linear infinite; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  /* Filter Chips */
+  .filter-bar { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding: .25rem 0; }
   .filter-bar::-webkit-scrollbar { display: none; }
   .fchip {
-    flex: none;
-    padding: .55rem 1.05rem;
-    border-radius: 999px;
-    font-size: .85rem;
-    font-weight: 600;
-    border: 1px solid var(--line);
-    background: var(--bg-elev);
-    color: var(--mute);
-    cursor: pointer;
-    transition: all .2s ease;
-    min-height: 40px;
+    flex: none; padding: .55rem 1.05rem; border-radius: 999px;
+    font-size: .85rem; font-weight: 700; border: 1px solid var(--line);
+    background: var(--bg-elev); color: var(--mute); cursor: pointer;
+    transition: all .22s ease; min-height: 40px;
   }
-  .fchip:hover { color: var(--ink); border-color: var(--ink); }
-  .fchip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .fchip:hover { color: var(--ink); border-color: var(--c1); transform: translateY(-1px); }
+  .fchip.active {
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    color: #fff; border-color: transparent;
+    box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.45);
+  }
 
   /* Pinterest Masonry Columns */
-  .masonry {
-    column-count: 1;
-    column-gap: 1.25rem;
-  }
+  .masonry { column-count: 1; column-gap: 1.25rem; }
   @media (min-width: 640px) { .masonry { column-count: 2; } }
   @media (min-width: 1024px) { .masonry { column-count: 3; } }
 
@@ -139,156 +168,140 @@
     break-inside: avoid;
     margin-bottom: 1.25rem;
     background: var(--bg-elev);
+    backdrop-filter: blur(16px);
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 24px;
     padding: 1.35rem;
     box-shadow: var(--pin-shadow);
-    transition: transform .26s cubic-bezier(.22,1,.36,1), box-shadow .26s ease, border-color .26s ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .3s ease;
   }
   .pin:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     box-shadow: var(--pin-shadow-hover);
+    border-color: var(--c1);
   }
   .pin.hidden-pin { display: none; }
 
+  /* Subtle colorful pin tints */
+  .pin-violet { background: linear-gradient(160deg, var(--bg-elev) 55%, rgba(99,102,241,.09)); }
+  .pin-rose { background: linear-gradient(160deg, var(--bg-elev) 55%, rgba(244,63,94,.09)); }
+  .pin-mint { background: linear-gradient(160deg, var(--bg-elev) 55%, rgba(16,185,129,.09)); }
+  .pin-amber { background: linear-gradient(160deg, var(--bg-elev) 55%, rgba(245,158,11,.10)); }
+  .pin-cyan { background: linear-gradient(160deg, var(--bg-elev) 55%, rgba(6,182,212,.09)); }
+
+  /* 3D tilt */
+  .tilt { transform-style: preserve-3d; will-change: transform; }
+
   .pin-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: .38rem;
-    padding: .28rem .7rem;
-    border-radius: 999px;
-    font-size: .74rem;
-    font-weight: 700;
-    background: var(--bg-soft);
-    color: var(--ink);
+    display: inline-flex; align-items: center; gap: .38rem;
+    padding: .28rem .72rem; border-radius: 999px;
+    font-size: .74rem; font-weight: 700;
+    background: var(--bg-soft); color: var(--ink);
   }
-  .dot { width: .5rem; height: .5rem; border-radius: 50%; flex: none; }
+  .dot { width: .52rem; height: .52rem; border-radius: 50%; flex: none; }
 
   .pin-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    padding: .38rem .75rem;
-    border-radius: 999px;
-    font-size: .76rem;
-    font-weight: 700;
-    background: var(--bg-soft);
-    color: var(--ink);
-    cursor: pointer;
-    transition: background .2s, color .2s;
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .38rem .78rem; border-radius: 999px;
+    font-size: .76rem; font-weight: 700;
+    background: var(--bg-soft); color: var(--ink);
+    cursor: pointer; transition: all .2s;
   }
-  .pin-btn:hover { background: var(--ink); color: var(--bg); }
+  .pin-btn:hover { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; }
 
   /* Progress tracks */
-  .track { height: 7px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
-  .fill { height: 100%; border-radius: 999px; transition: width .7s cubic-bezier(.22,1,.36,1); }
+  .track { height: 8px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width .8s cubic-bezier(.22,1,.36,1); }
 
   /* Buttons */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .55rem;
-    padding: .82rem 1.35rem;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: .9rem;
-    cursor: pointer;
-    transition: transform .2s, box-shadow .2s, background .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    padding: .85rem 1.4rem; border-radius: 999px;
+    font-weight: 700; font-size: .9rem; cursor: pointer;
+    transition: transform .22s, box-shadow .22s, filter .22s;
     min-height: 44px;
   }
-  .btn:hover { transform: translateY(-2px); }
+  .btn:hover { transform: translateY(-3px); }
   .btn-primary {
-    background: var(--ink);
-    color: var(--bg);
-    box-shadow: 0 12px 24px -10px rgba(23,22,20,.35);
+    background: linear-gradient(135deg, var(--c1), var(--c2) 60%, var(--c4));
+    color: #fff;
+    box-shadow: 0 14px 30px -10px rgba(244, 63, 94, 0.52);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--c3), var(--c5));
+    color: #fff;
+    box-shadow: 0 12px 26px -10px rgba(16, 185, 129, 0.45);
   }
   .btn-soft {
-    background: var(--bg-elev);
-    color: var(--ink);
-    border: 1px solid var(--line);
+    background: var(--bg-elev); color: var(--ink); border: 1px solid var(--line);
   }
 
-  /* Modal / Detail Sheet */
+  /* Modal */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 80;
-    background: rgba(17, 17, 16, 0.56);
-    backdrop-filter: blur(6px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
+    background: rgba(16, 14, 28, 0.62); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 1rem;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
-    background: var(--bg-elev);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    max-width: 680px;
-    width: 100%;
-    max-height: 86vh;
-    overflow-y: auto;
-    padding: 1.6rem;
-    box-shadow: 0 28px 64px -16px rgba(0,0,0,.4);
+    background: var(--bg-solid); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 26px;
+    max-width: 680px; width: 100%; max-height: 86vh;
+    overflow-y: auto; padding: 1.6rem;
+    box-shadow: 0 30px 70px -16px rgba(99, 102, 241, 0.35);
   }
 
   /* Mobile Bottom Nav */
   .bnav {
-    position: fixed;
-    left: 50%;
+    position: fixed; left: 50%;
     bottom: max(.75rem, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    z-index: 60;
-    display: flex;
-    gap: .15rem;
-    padding: .3rem;
-    border-radius: 999px;
-    max-width: calc(100vw - 1.25rem);
-    overflow-x: auto;
-    scrollbar-width: none;
+    transform: translateX(-50%); z-index: 60;
+    display: flex; gap: .15rem; padding: .3rem; border-radius: 999px;
+    max-width: calc(100vw - 1.25rem); overflow-x: auto; scrollbar-width: none;
   }
   .bnav::-webkit-scrollbar { display: none; }
   .bnav a {
-    padding: .48rem .7rem;
-    border-radius: 999px;
-    font-size: .74rem;
-    font-weight: 700;
-    color: var(--mute);
-    white-space: nowrap;
+    padding: .48rem .72rem; border-radius: 999px;
+    font-size: .74rem; font-weight: 700; color: var(--mute); white-space: nowrap;
   }
-  .bnav a.on { background: var(--ink); color: var(--bg); }
+  .bnav a.on { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; }
 
-  /* Focus ring */
   :focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
-  ::selection { background: var(--c1); color: #fff; }
+  ::selection { background: var(--c2); color: #fff; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .marquee { animation: none; }
     .pin, .btn, .fill { transition: none; }
   }
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
+<div class="blob" style="width:44vw;height:44vw;left:-10vw;top:-10vw;background:var(--blob1)" data-par="35"></div>
+<div class="blob" style="width:36vw;height:36vw;right:-8vw;top:24vh;background:var(--blob2)" data-par="-45"></div>
+<div class="blob" style="width:38vw;height:38vw;left:18vw;bottom:-16vw;background:var(--blob3)" data-par="28"></div>
+<div class="blob" style="width:28vw;height:28vw;right:15vw;bottom:10vh;background:var(--blob4)" data-par="-25"></div>
 
 <!-- TOP NAVIGATION -->
 <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6">
   <nav class="topbar mx-auto max-w-6xl rounded-full px-3 sm:px-5 py-2 flex items-center justify-between gap-3">
     <a href="#top" class="flex items-center gap-2.5 font-display font-extrabold text-base sm:text-lg tracking-tight shrink-0">
-      <span class="w-3 h-3 rounded-full" style="background:var(--c1)"></span>
+      <span class="w-3.5 h-3.5 rounded-full" style="background:linear-gradient(135deg,var(--c1),var(--c2))"></span>
       <span>NLH</span>
-      <span class="hidden sm:inline font-sans text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--bg-soft);color:var(--mute)">T2025-35SV</span>
+      <span class="hidden sm:inline font-sans text-xs font-bold px-2.5 py-0.5 rounded-full" style="background:var(--bg-soft);color:var(--c1)">T2025-35SV</span>
     </a>
 
     <div class="hidden md:flex items-center gap-1">
       <a href="#pinboard" class="nav-pill" data-sec="pinboard">Pinboard số liệu</a>
       <a href="#phuong-phap" class="nav-pill" data-sec="phuong-phap">Phương pháp</a>
       <a href="#tac-gia" class="nav-pill" data-sec="tac-gia">Nhóm nghiên cứu</a>
-      <a href="stats-cs2025.html" class="nav-pill">Thống kê</a>
       <a href="index.html" class="nav-pill">Khóa luận 2026</a>
     </div>
 
     <div class="flex items-center gap-2">
-      <a href="stats-cs2025.html" class="md:hidden nav-pill !text-xs !px-2.5 !py-1.5" style="background:var(--bg-soft)">Thống kê</a>
       <button id="themeBtn" class="theme-btn" aria-label="Chuyển giao diện sáng hoặc tối" title="Chuyển giao diện">
         <svg id="icoSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg id="icoMoon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -299,72 +312,93 @@
 
 <main id="top" class="pt-24 sm:pt-28 pb-24">
 
-  <!-- HERO: Editorial + Pinterest Mini Collage -->
+  <!-- HERO: Kinetic Editorial + Vibrant Pinterest Collage -->
   <section class="px-4 sm:px-6 max-w-6xl mx-auto">
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
       <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold mb-5" style="background:var(--bg-elev);border:1px solid var(--line)">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5" data-hero style="background:var(--bg-elev);border:1px solid var(--line)">
           <span class="dot" style="background:var(--c3)"></span>
-          Đề tài NCKH cấp cơ sở · Trường Đại học Tây Nguyên · 2025
+          Đề tài NCKH cấp cơ sở · ĐH Tây Nguyên · Đăng Kỷ yếu Khoa Y Dược 2026
         </div>
-        <h1 class="font-display font-extrabold tracking-tight text-[clamp(2.1rem,5.2vw,3.9rem)] leading-[1.1]">
-          Đặc điểm cận lâm sàng ở trẻ sơ sinh non tháng bị nhiễm khuẩn huyết
+        <h1 class="font-display font-extrabold tracking-tight text-[clamp(2.15rem,5.4vw,4rem)] leading-[1.1]" id="heroTitle">
+          Đặc điểm <span class="grad-text">cận lâm sàng</span> ở trẻ sơ sinh non tháng bị nhiễm khuẩn huyết
         </h1>
-        <p class="mt-4 text-base sm:text-lg mute max-w-2xl leading-relaxed">
+        <p class="mt-4 text-base sm:text-lg mute max-w-2xl leading-relaxed" data-hero>
           Nghiên cứu mô tả loạt ca bệnh trên <strong style="color:var(--ink)">60 trẻ sơ sinh non tháng</strong> tại Khoa Hồi sức cấp cứu Nhi – Nhi sơ sinh, <strong style="color:var(--ink)">Bệnh viện Đa khoa Vùng Tây Nguyên</strong> (04/2025 – 12/2025).
         </p>
 
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/hoanglenguyen-nckh-nhiemkhuanhuyet-final.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-track="pdf_open">
+        <!-- Priority CTAs: Kỷ yếu Khoa Y Dược FIRST, then Toàn văn báo cáo -->
+        <div class="mt-7 flex flex-wrap gap-3" data-hero>
+          <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/K%E1%BB%B7%20y%E1%BA%BFu%20HN%20SV%20NCKH%202026_KYD.pdf#page=22" target="_blank" rel="noopener" class="btn btn-primary" data-track="kyyeu_open">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            Xem bài đăng Kỷ yếu Khoa Y Dược (tr. 22–32)
+          </a>
+          <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/hoanglenguyen-nckh-nhiemkhuanhuyet-final.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-track="pdf_open">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             Đọc toàn văn báo cáo
           </a>
-          <a href="#pinboard" class="btn btn-soft">Khám phá Pinboard số liệu</a>
-          <a href="stats-cs2025.html" class="btn btn-soft">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            Thống kê truy cập
-          </a>
+          <a href="#pinboard" class="btn btn-soft">Khám phá Pinboard ↓</a>
         </div>
       </div>
 
-      <!-- Mini Pinterest Collage (3 staggered pins) -->
-      <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 items-start">
+      <!-- Mini Pinterest Collage (4 colorful floating/tilt pins) -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 items-start" id="heroCards">
         <div class="space-y-3.5">
-          <div class="pin !mb-0 !p-4">
+          <div class="pin pin-violet tilt !mb-0 !p-4" data-float="-6">
             <span class="pin-tag"><span class="dot" style="background:var(--c1)"></span>Cỡ mẫu nghiên cứu</span>
-            <div class="font-display font-extrabold text-4xl sm:text-5xl mt-3 tabular" style="color:var(--c1)">60</div>
+            <div class="font-display font-extrabold text-4xl sm:text-5xl mt-3 tabular count" data-to="60" data-dec="0" style="color:var(--c1)">60</div>
             <p class="text-xs mute mt-1.5 leading-relaxed">Trẻ sơ sinh non tháng đủ tiêu chuẩn (tuổi thai trung vị 32 tuần).</p>
           </div>
-          <div class="pin !mb-0 !p-4">
+          <div class="pin pin-mint tilt !mb-0 !p-4" data-float="5">
             <span class="pin-tag"><span class="dot" style="background:var(--c3)"></span>Yếu tố độc lập</span>
-            <div class="font-display font-extrabold text-3xl sm:text-4xl mt-3 tabular" style="color:var(--c3)">OR 8,66</div>
+            <div class="font-display font-extrabold text-3xl sm:text-4xl mt-3 tabular" style="color:var(--c3)">OR <span class="count" data-to="8.66" data-dec="2">8,66</span></div>
             <p class="text-xs mute mt-1.5 leading-relaxed">CRP &gt; 10 mg/L liên quan độc lập cấy máu dương (p = 0,007).</p>
           </div>
         </div>
         <div class="space-y-3.5 pt-6">
-          <div class="pin !mb-0 !p-4">
+          <div class="pin pin-rose tilt !mb-0 !p-4" data-float="6">
             <span class="pin-tag"><span class="dot" style="background:var(--c2)"></span>Cấy máu dương tính</span>
-            <div class="font-display font-extrabold text-4xl sm:text-5xl mt-3 tabular" style="color:var(--c2)">18,3%</div>
+            <div class="font-display font-extrabold text-4xl sm:text-5xl mt-3 tabular" style="color:var(--c2)"><span class="count" data-to="18.3" data-dec="1">18,3</span>%</div>
             <p class="text-xs mute mt-1.5 leading-relaxed">11/60 ca phân lập được tác nhân; Gram âm chiếm 45,5% (5/11).</p>
           </div>
-          <div class="pin !mb-0 !p-4" style="background:var(--bg-soft)">
-            <div class="text-xs font-bold mute">Mã số đề tài</div>
-            <div class="font-display font-bold text-lg mt-1">T2025-35SV</div>
-            <div class="text-xs mute mt-1">Chủ nhiệm: SV. Nguyễn Lê Hoàng</div>
+          <div class="pin pin-amber tilt !mb-0 !p-4" data-float="-5">
+            <span class="pin-tag"><span class="dot" style="background:var(--c4)"></span>Ấn phẩm Kỷ yếu</span>
+            <div class="font-display font-bold text-lg mt-2">Trang 22 – 32</div>
+            <div class="text-xs mute mt-1">Hội nghị SV NCKH Khoa Y Dược 2026</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- VIBRANT MARQUEE -->
+  <div class="marquee-wrap mt-12 py-3 text-xs sm:text-sm font-bold">
+    <div class="marquee">
+      <span>● BVĐK Vùng Tây Nguyên</span>
+      <span style="color:var(--c1)">◆ Cỡ mẫu n = 60 trẻ non tháng</span>
+      <span style="color:var(--c2)">▲ Cấy máu dương tính 18,3% (11/60)</span>
+      <span style="color:var(--c3)">● Gram âm chiếm ưu thế 45,5%</span>
+      <span style="color:var(--c4)">◆ Vancomycin nhạy 100% (3/3)</span>
+      <span style="color:var(--c2)">▲ CRP &gt; 10 mg/L: OR = 8,66 (p = 0,007)</span>
+      <span>● Kỷ yếu HN SV NCKH Khoa Y Dược 2026 (tr. 22–32)</span>
+      <span>● BVĐK Vùng Tây Nguyên</span>
+      <span style="color:var(--c1)">◆ Cỡ mẫu n = 60 trẻ non tháng</span>
+      <span style="color:var(--c2)">▲ Cấy máu dương tính 18,3% (11/60)</span>
+      <span style="color:var(--c3)">● Gram âm chiếm ưu thế 45,5%</span>
+      <span style="color:var(--c4)">◆ Vancomycin nhạy 100% (3/3)</span>
+      <span style="color:var(--c2)">▲ CRP &gt; 10 mg/L: OR = 8,66 (p = 0,007)</span>
+      <span>● Kỷ yếu HN SV NCKH Khoa Y Dược 2026 (tr. 22–32)</span>
+    </div>
+  </div>
+
   <!-- PINTEREST MASONRY PINBOARD -->
-  <section id="pinboard" class="px-4 sm:px-6 max-w-6xl mx-auto mt-16 sm:mt-20 scroll-mt-24">
+  <section id="pinboard" class="px-4 sm:px-6 max-w-6xl mx-auto mt-14 sm:mt-16 scroll-mt-24">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">Pinboard kết quả nghiên cứu</h2>
         <p class="mute text-sm sm:text-base mt-1">Lọc theo nhóm chủ đề hoặc bấm vào từng thẻ để xem bảng số liệu chi tiết.</p>
       </div>
-      <div class="text-xs font-semibold mute tabular" id="pinCount">Đang hiển thị 9 thẻ dữ liệu</div>
+      <div class="text-xs font-bold mute tabular" id="pinCount">Đang hiển thị 9 thẻ dữ liệu</div>
     </div>
 
     <!-- Filter Chips -->
@@ -379,8 +413,8 @@
     <!-- Masonry Grid -->
     <div class="masonry" id="masonryGrid">
 
-      <!-- PIN 1: Tỷ lệ cấy máu (Donut Chart) -->
-      <article class="pin" data-cat="vi-sinh">
+      <!-- PIN 1: Tỷ lệ cấy máu -->
+      <article class="pin pin-rose" data-cat="vi-sinh">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="pin-tag"><span class="dot" style="background:var(--c2)"></span>Biểu đồ 4.1 · Cấy máu</span>
           <button class="pin-btn" data-detail="cay-mau">Chi tiết</button>
@@ -401,8 +435,8 @@
         </div>
       </article>
 
-      <!-- PIN 2: Đặc điểm chung & Tuổi thai / Cân nặng -->
-      <article class="pin" data-cat="nhan-khau">
+      <!-- PIN 2: Đặc điểm chung -->
+      <article class="pin pin-violet" data-cat="nhan-khau">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="pin-tag"><span class="dot" style="background:var(--c1)"></span>Bảng 4.1 – 4.3</span>
           <button class="pin-btn" data-detail="dac-diem">Chi tiết</button>
@@ -411,27 +445,27 @@
         <div class="grid grid-cols-2 gap-2.5 mt-4">
           <div class="p-3 rounded-2xl" style="background:var(--bg-soft)">
             <div class="text-[11px] mute font-semibold">Tuổi thai trung vị</div>
-            <div class="font-display font-extrabold text-2xl mt-0.5 tabular">32 tuần</div>
+            <div class="font-display font-extrabold text-2xl mt-0.5 tabular" style="color:var(--c1)">32 tuần</div>
             <div class="text-[11px] mute">IQR: 29 – 34 tuần</div>
           </div>
           <div class="p-3 rounded-2xl" style="background:var(--bg-soft)">
             <div class="text-[11px] mute font-semibold">Cân nặng TB ± SD</div>
-            <div class="font-display font-extrabold text-xl mt-1 tabular">1751,7 g</div>
+            <div class="font-display font-extrabold text-xl mt-1 tabular" style="color:var(--c2)">1751,7 g</div>
             <div class="text-[11px] mute">900 – 3400 g</div>
           </div>
         </div>
         <div class="mt-4 space-y-2.5 text-xs">
           <div>
             <div class="flex justify-between font-semibold"><span>Nhẹ cân (1500–2499g)</span><span class="tabular">53,3% (32)</span></div>
-            <div class="track mt-1"><div class="fill" style="width:53.3%;background:var(--c1)"></div></div>
+            <div class="track mt-1"><div class="fill" data-w="53.3" style="width:0%;background:linear-gradient(90deg,var(--c1),var(--c5))"></div></div>
           </div>
           <div>
             <div class="flex justify-between font-semibold"><span>Rất nhẹ cân (&lt;1500g)</span><span class="tabular">36,7% (22)</span></div>
-            <div class="track mt-1"><div class="fill" style="width:36.7%;background:var(--c2)"></div></div>
+            <div class="track mt-1"><div class="fill" data-w="36.7" style="width:0%;background:linear-gradient(90deg,var(--c2),var(--c4))"></div></div>
           </div>
           <div>
             <div class="flex justify-between font-semibold"><span>Cư trú nông thôn</span><span class="tabular">93,3% (56)</span></div>
-            <div class="track mt-1"><div class="fill" style="width:93.3%;background:var(--c3)"></div></div>
+            <div class="track mt-1"><div class="fill" data-w="93.3" style="width:0%;background:linear-gradient(90deg,var(--c3),var(--c5))"></div></div>
           </div>
           <div>
             <div class="flex justify-between font-semibold"><span>Dân tộc: Kinh 48,3% · Ê-đê 41,7%</span><span class="tabular">Khác 10%</span></div>
@@ -439,10 +473,10 @@
         </div>
       </article>
 
-      <!-- PIN 3: Phân bố chủng vi sinh vật (Bar Chart) -->
-      <article class="pin" data-cat="vi-sinh">
+      <!-- PIN 3: Phân bố chủng vi sinh vật -->
+      <article class="pin pin-cyan" data-cat="vi-sinh">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="pin-tag"><span class="dot" style="background:var(--c1)"></span>Bảng 4.5 · Tác nhân</span>
+          <span class="pin-tag"><span class="dot" style="background:var(--c5)"></span>Bảng 4.5 · Tác nhân</span>
           <button class="pin-btn" data-detail="tac-nhan">Chi tiết</button>
         </div>
         <h3 class="font-display font-bold text-xl leading-snug">8 chủng vi sinh vật phân lập (n = 11)</h3>
@@ -453,7 +487,7 @@
       </article>
 
       <!-- PIN 4: Công thức máu & CRP -->
-      <article class="pin" data-cat="can-lam-sang">
+      <article class="pin pin-mint" data-cat="can-lam-sang">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="pin-tag"><span class="dot" style="background:var(--c3)"></span>Bảng 4.4 · Cận lâm sàng</span>
           <button class="pin-btn" data-detail="cls">Chi tiết</button>
@@ -466,7 +500,7 @@
               <span class="tabular font-bold" style="color:var(--c1)">Trung vị 10,4 G/L</span>
             </div>
             <div class="mute mt-1">Bình thường (5–20 G/L): <b>81,7%</b> · Tăng (&gt;20): <b>11,7%</b> · Giảm (&lt;5): <b>6,7%</b></div>
-            <div class="track mt-2"><div class="fill" style="width:18.3%;background:var(--c1)"></div></div>
+            <div class="track mt-2"><div class="fill" data-w="18.3" style="width:0%;background:var(--c1)"></div></div>
           </div>
           <div class="p-3 rounded-2xl border" style="border-color:var(--line)">
             <div class="flex justify-between items-baseline">
@@ -474,7 +508,7 @@
               <span class="tabular font-bold" style="color:var(--c4)">Trung vị 239 G/L</span>
             </div>
             <div class="mute mt-1">Giảm tiểu cầu (&lt;150 G/L): <b>30,0%</b> (18/60) · Bình thường: <b>70,0%</b></div>
-            <div class="track mt-2"><div class="fill" style="width:30%;background:var(--c4)"></div></div>
+            <div class="track mt-2"><div class="fill" data-w="30" style="width:0%;background:var(--c4)"></div></div>
           </div>
           <div class="p-3 rounded-2xl border" style="border-color:var(--line)">
             <div class="flex justify-between items-baseline">
@@ -482,13 +516,13 @@
               <span class="tabular font-bold" style="color:var(--c2)">Trung vị 0,7 mg/L</span>
             </div>
             <div class="mute mt-1">Tăng (&gt;10 mg/L): <b>18,3%</b> (11/60) · Bình thường (≤10): <b>81,7%</b></div>
-            <div class="track mt-2"><div class="fill" style="width:18.3%;background:var(--c2)"></div></div>
+            <div class="track mt-2"><div class="fill" data-w="18.3" style="width:0%;background:var(--c2)"></div></div>
           </div>
         </div>
       </article>
 
-      <!-- PIN 5: Kháng sinh đồ (Stacked Bar) -->
-      <article class="pin" data-cat="vi-sinh">
+      <!-- PIN 5: Kháng sinh đồ -->
+      <article class="pin pin-amber" data-cat="vi-sinh">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="pin-tag"><span class="dot" style="background:var(--c4)"></span>Bảng 4.6 · Kháng sinh đồ</span>
           <button class="pin-btn" data-detail="ksd">Chi tiết</button>
@@ -505,8 +539,8 @@
         </div>
       </article>
 
-      <!-- PIN 6: Hồi quy logistic đa biến (Forest / OR) -->
-      <article class="pin" data-cat="hoi-quy">
+      <!-- PIN 6: Hồi quy logistic đa biến -->
+      <article class="pin pin-rose" data-cat="hoi-quy">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="pin-tag"><span class="dot" style="background:var(--c2)"></span>Bảng 4.7 – 4.10</span>
           <button class="pin-btn" data-detail="hoi-quy">Chi tiết</button>
@@ -521,8 +555,8 @@
         </div>
       </article>
 
-      <!-- PIN 7: Tiền sử sản khoa & Cách thức sinh -->
-      <article class="pin" data-cat="nhan-khau">
+      <!-- PIN 7: Tiền sử sản khoa -->
+      <article class="pin pin-mint" data-cat="nhan-khau">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="pin-tag"><span class="dot" style="background:var(--c3)"></span>Sản khoa &amp; Mẹ</span>
           <button class="pin-btn" data-detail="san-khoa">Chi tiết</button>
@@ -530,15 +564,15 @@
         <h3 class="font-display font-bold text-xl leading-snug">Cách thức sinh &amp; tiền sử sản khoa</h3>
         <div class="grid grid-cols-3 gap-2 mt-4 text-center">
           <div class="p-2.5 rounded-2xl" style="background:var(--bg-soft)">
-            <div class="font-display font-extrabold text-xl tabular">61,7%</div>
+            <div class="font-display font-extrabold text-xl tabular" style="color:var(--c1)">61,7%</div>
             <div class="text-[11px] mute">Sinh thường</div>
           </div>
           <div class="p-2.5 rounded-2xl" style="background:var(--bg-soft)">
-            <div class="font-display font-extrabold text-xl tabular">36,7%</div>
+            <div class="font-display font-extrabold text-xl tabular" style="color:var(--c2)">36,7%</div>
             <div class="text-[11px] mute">Sinh mổ</div>
           </div>
           <div class="p-2.5 rounded-2xl" style="background:var(--bg-soft)">
-            <div class="font-display font-extrabold text-xl tabular">1,7%</div>
+            <div class="font-display font-extrabold text-xl tabular" style="color:var(--c3)">1,7%</div>
             <div class="text-[11px] mute">Thủ thuật</div>
           </div>
         </div>
@@ -553,9 +587,9 @@
       </article>
 
       <!-- PIN 8: Kết luận & Kiến nghị -->
-      <article class="pin" data-cat="hoi-quy">
+      <article class="pin pin-violet" data-cat="hoi-quy">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="pin-tag"><span class="dot" style="background:var(--c3)"></span>Phần V · Kết luận</span>
+          <span class="pin-tag"><span class="dot" style="background:var(--c1)"></span>Phần V · Kết luận</span>
         </div>
         <h3 class="font-display font-bold text-xl leading-snug">Khuyến nghị thực hành lâm sàng</h3>
         <ul class="mt-3 space-y-2.5 text-xs sm:text-sm leading-relaxed mute">
@@ -566,7 +600,7 @@
       </article>
 
       <!-- PIN 9: So sánh đơn biến WBC & PLT -->
-      <article class="pin" data-cat="can-lam-sang">
+      <article class="pin pin-amber" data-cat="can-lam-sang">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="pin-tag"><span class="dot" style="background:var(--c4)"></span>Bảng 4.7 – 4.8</span>
         </div>
@@ -587,8 +621,8 @@
   </section>
 
   <!-- PHƯƠNG PHÁP & THIẾT BỊ -->
-  <section id="phuong-phap" class="px-4 sm:px-6 max-w-6xl mx-auto mt-16 sm:mt-20 scroll-mt-24">
-    <div class="pin !mb-0 p-6 sm:p-8">
+  <section id="phuong-phap" class="px-4 sm:px-6 max-w-6xl mx-auto mt-14 sm:mt-18 scroll-mt-24">
+    <div class="pin pin-cyan !mb-0 p-6 sm:p-8 reveal">
       <div class="grid md:grid-cols-12 gap-6 items-start">
         <div class="md:col-span-4">
           <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">Quy trình &amp; thiết bị xét nghiệm</h2>
@@ -596,22 +630,22 @@
         </div>
         <div class="md:col-span-8 grid sm:grid-cols-2 gap-3.5">
           <div class="p-4 rounded-2xl border" style="border-color:var(--line)">
-            <div class="text-xs font-bold mute">Công thức máu</div>
+            <div class="text-xs font-bold" style="color:var(--c1)">Công thức máu</div>
             <div class="font-bold text-base mt-1">Horiba Yumizen H500 · CelldynRuby · Sysmex</div>
             <div class="text-xs mute mt-1">Ghi nhận cùng thời điểm thực hiện cấy máu.</div>
           </div>
           <div class="p-4 rounded-2xl border" style="border-color:var(--line)">
-            <div class="text-xs font-bold mute">Định lượng CRP</div>
+            <div class="text-xs font-bold" style="color:var(--c2)">Định lượng CRP</div>
             <div class="font-bold text-base mt-1">Beckman Coulter AU680</div>
             <div class="text-xs mute mt-1">Ngưỡng tăng khi CRP &gt; 10 mg/L.</div>
           </div>
           <div class="p-4 rounded-2xl border" style="border-color:var(--line)">
-            <div class="text-xs font-bold mute">Cấy máu &amp; Kháng sinh đồ</div>
+            <div class="text-xs font-bold" style="color:var(--c3)">Cấy máu &amp; Kháng sinh đồ</div>
             <div class="font-bold text-base mt-1">Máy VITE · Đĩa thạch BA, CA, SAB, Chrom Agar</div>
             <div class="text-xs mute mt-1">Đánh giá mức độ Nhạy (S), Trung gian (I), Kháng (R).</div>
           </div>
           <div class="p-4 rounded-2xl border" style="border-color:var(--line)">
-            <div class="text-xs font-bold mute">Xử lý số liệu</div>
+            <div class="text-xs font-bold" style="color:var(--c4)">Xử lý số liệu</div>
             <div class="font-bold text-base mt-1">SPSS 20.0 · Fisher / χ² · Hồi quy đa biến</div>
             <div class="text-xs mute mt-1">Ý nghĩa thống kê khi p &lt; 0,05.</div>
           </div>
@@ -620,15 +654,17 @@
     </div>
   </section>
 
-  <!-- NHÓM NGHIÊN CỨU & TÁC GIẢ -->
-  <section id="tac-gia" class="px-4 sm:px-6 max-w-6xl mx-auto mt-16 sm:mt-20 scroll-mt-24">
-    <div class="pin !mb-0 p-6 sm:p-9">
+  <!-- NHÓM NGHIÊN CỨU & TÀI LIỆU -->
+  <section id="tac-gia" class="px-4 sm:px-6 max-w-6xl mx-auto mt-14 sm:mt-18 scroll-mt-24">
+    <div class="pin pin-violet !mb-0 p-6 sm:p-9 reveal">
       <div class="grid md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-4 flex md:justify-center">
-          <img src="portrait.jpg" alt="Chân dung Nguyễn Lê Hoàng" loading="lazy" width="270" height="369" class="w-40 h-52 sm:w-48 sm:h-60 rounded-[24px] object-cover border" style="object-position:50% 20%;border-color:var(--line)">
+          <div class="p-1.5 rounded-[28px]" style="background:linear-gradient(135deg,var(--c1),var(--c2),var(--c4));box-shadow:0 20px 40px -15px rgba(244,63,94,.45)">
+            <img src="portrait.jpg" alt="Chân dung Nguyễn Lê Hoàng" loading="lazy" width="270" height="369" class="w-40 h-52 sm:w-48 sm:h-60 rounded-[22px] object-cover" style="object-position:50% 20%">
+          </div>
         </div>
         <div class="md:col-span-8">
-          <div class="text-xs font-bold mute">Chủ nhiệm đề tài · KTXN K22</div>
+          <div class="text-xs font-bold" style="color:var(--c1)">Chủ nhiệm đề tài · KTXN K22</div>
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Nguyễn Lê Hoàng</h2>
           <p class="text-sm mute mt-1">Khoa Y Dược · Trường Đại học Tây Nguyên · Hướng dẫn: <strong style="color:var(--ink)">ThS.BS Lê Thị Lệ Thủy</strong></p>
 
@@ -644,22 +680,24 @@
 
           <div class="grid sm:grid-cols-2 gap-3 mt-5 text-sm">
             <a href="tel:0911119512" class="flex items-center gap-3 p-3 rounded-2xl border hover:border-current transition" style="border-color:var(--line)">
-              <span class="w-9 h-9 rounded-xl grid place-items-center text-white shrink-0" style="background:var(--c3)">
+              <span class="w-9 h-9 rounded-xl grid place-items-center text-white shrink-0" style="background:linear-gradient(135deg,var(--c3),var(--c5))">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
               </span>
               <span><span class="block text-[11px] mute">Điện thoại</span><b class="tabular">0911 119 512</b></span>
             </a>
-            <a href="mailto:2311014@sv.ttn.edu.vn" class="flex items-center gap-3 p-3 rounded-2xl border hover:border-current transition" style="border-color:var(--line)">
-              <span class="w-9 h-9 rounded-xl grid place-items-center text-white shrink-0" style="background:var(--c1)">
+            <a href="mailto:theboyhoang@gmail.com" class="flex items-center gap-3 p-3 rounded-2xl border hover:border-current transition" style="border-color:var(--line)">
+              <span class="w-9 h-9 rounded-xl grid place-items-center text-white shrink-0" style="background:linear-gradient(135deg,var(--c1),var(--c2))">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
               </span>
-              <span class="min-w-0"><span class="block text-[11px] mute">Email</span><b class="truncate block">2311014@sv.ttn.edu.vn</b></span>
+              <span class="min-w-0"><span class="block text-[11px] mute">Email</span><b class="truncate block">theboyhoang@gmail.com</b></span>
             </a>
           </div>
 
+          <!-- Priority: Kỷ yếu Khoa Y Dược FIRST, then Toàn văn báo cáo -->
           <div class="mt-6 flex flex-wrap gap-3">
-            <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/hoanglenguyen-nckh-nhiemkhuanhuyet-final.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-track="pdf_open">Đọc toàn văn báo cáo (PDF)</a>
-            <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/hoanglenguyen-nckh-nhiemkhuanhuyet-final.pdf" download class="btn btn-soft" data-track="pdf_download">Tải PDF</a>
+            <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/K%E1%BB%B7%20y%E1%BA%BFu%20HN%20SV%20NCKH%202026_KYD.pdf#page=22" target="_blank" rel="noopener" class="btn btn-primary" data-track="kyyeu_open">Xem bài đăng Kỷ yếu Khoa Y Dược (tr. 22–32)</a>
+            <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/hoanglenguyen-nckh-nhiemkhuanhuyet-final.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-track="pdf_open">Đọc toàn văn báo cáo (PDF)</a>
+            <a href="web%20trung%20bay%20de%20tai%20cs%20ttn%202025/hoanglenguyen-nckh-nhiemkhuanhuyet-final.pdf" download class="btn btn-soft" data-track="pdf_download">Tải báo cáo</a>
             <a href="index.html" class="btn btn-soft">Sang Khóa luận 2026 →</a>
           </div>
         </div>
@@ -674,7 +712,7 @@
   <div class="modal-card">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <div class="text-xs font-bold mute" id="modalTag">Chi tiết bảng số liệu</div>
+        <div class="text-xs font-bold" style="color:var(--c1)" id="modalTag">Chi tiết bảng số liệu</div>
         <h3 class="font-display font-extrabold text-2xl mt-1" id="modalTitle">Tiêu đề</h3>
       </div>
       <button id="modalClose" class="theme-btn shrink-0" aria-label="Đóng hộp thoại">
@@ -700,6 +738,10 @@
 <script>
 (function(){
   'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  if(hasGsap) gsap.registerPlugin(ScrollTrigger);
+
   var root = document.documentElement;
   var icoSun = document.getElementById('icoSun');
   var icoMoon = document.getElementById('icoMoon');
@@ -708,7 +750,7 @@
     var isDark = root.classList.contains('dark');
     icoSun.classList.toggle('hidden', isDark);
     icoMoon.classList.toggle('hidden', !isDark);
-    document.querySelector('meta[name=theme-color]').content = isDark ? '#111110' : '#f6f4ef';
+    document.querySelector('meta[name=theme-color]').content = isDark ? '#100e1c' : '#fbf8ff';
   }
   syncTheme();
 
@@ -718,6 +760,94 @@
     syncTheme();
     buildCharts();
   });
+
+  /* Kinetic typography split */
+  function splitWords(node){
+    var out = [];
+    Array.from(node.childNodes).forEach(function(n){
+      if(n.nodeType === 3){
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t) return;
+          if(/^\s+$/.test(t)){ out.push(document.createTextNode(' ')); return; }
+          var m = document.createElement('span'); m.className = 'word-mask';
+          var w = document.createElement('span'); w.className = 'word'; w.textContent = t;
+          m.appendChild(w); out.push(m);
+        });
+      } else if(n.nodeType === 1){
+        var c = n.cloneNode(false);
+        var tmp = document.createElement('span'); tmp.innerHTML = n.innerHTML;
+        splitWords(tmp);
+        while(tmp.firstChild) c.appendChild(tmp.firstChild);
+        out.push(c);
+      }
+    });
+    node.textContent = '';
+    out.forEach(function(x){ node.appendChild(x); });
+  }
+
+  var heroTitle = document.getElementById('heroTitle');
+  if(hasGsap && !reduce){
+    splitWords(heroTitle);
+    gsap.set('[data-hero]', { opacity: 0, y: 26 });
+    var tl = gsap.timeline({ delay: 0.1 });
+    tl.from('#heroTitle .word', { yPercent: 115, rotate: 3, duration: 0.95, ease: 'expo.out', stagger: 0.045 })
+      .to('[data-hero]', { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.1 }, '-=0.55')
+      .from('#heroCards .pin', { opacity: 0, y: 40, scale: 0.92, duration: 0.85, ease: 'back.out(1.4)', stagger: 0.1 }, '-=0.7');
+
+    document.querySelectorAll('[data-float]').forEach(function(el){
+      var a = parseFloat(el.dataset.float);
+      gsap.to(el, { y: a, duration: 2.8 + Math.random()*1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    });
+
+    document.querySelectorAll('.blob').forEach(function(b){
+      gsap.to(b, { y: parseFloat(b.dataset.par)*6, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1.1 } });
+    });
+
+    gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.25 } });
+
+    gsap.from('#masonryGrid .pin', {
+      opacity: 0, y: 44, scale: 0.96, duration: 0.75, ease: 'power3.out', stagger: 0.08,
+      scrollTrigger: { trigger: '#masonryGrid', start: 'top 85%', once: true }
+    });
+
+    document.querySelectorAll('.reveal').forEach(function(el){
+      gsap.from(el, { opacity: 0, y: 46, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+
+    document.querySelectorAll('.fill[data-w]').forEach(function(b){
+      gsap.to(b, { width: b.dataset.w + '%', duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 95%', once: true } });
+    });
+
+    document.querySelectorAll('.count').forEach(function(el){
+      var to = parseFloat(el.dataset.to), d = parseInt(el.dataset.dec || '0', 10);
+      var o = { v: 0 };
+      ScrollTrigger.create({
+        trigger: el, start: 'top 92%', once: true,
+        onEnter: function(){
+          gsap.to(o, {
+            v: to, duration: 1.6, ease: 'power3.out',
+            onUpdate: function(){ el.textContent = o.v.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }); },
+            onComplete: function(){ el.textContent = to.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+          });
+        }
+      });
+    });
+  } else {
+    document.querySelectorAll('.fill[data-w]').forEach(function(b){ b.style.width = b.dataset.w + '%'; });
+  }
+
+  /* 3D tilt on hover */
+  if(window.matchMedia('(hover:hover)').matches && !reduce){
+    document.querySelectorAll('.tilt').forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(850px) rotateY(' + (x*10) + 'deg) rotateX(' + (-y*10) + 'deg) translateZ(0)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+  }
 
   /* Filter Pinterest Pins */
   var chips = Array.from(document.querySelectorAll('.fchip'));
@@ -732,13 +862,16 @@
         c.classList.toggle('active', on);
         c.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      var shown = 0;
+      var shown = 0, vis = [];
       pins.forEach(function(p){
         var ok = f === 'all' || p.dataset.cat === f;
         p.classList.toggle('hidden-pin', !ok);
-        if(ok) shown++;
+        if(ok){ shown++; vis.push(p); }
       });
       countEl.textContent = 'Đang hiển thị ' + shown + ' thẻ dữ liệu';
+      if(hasGsap && !reduce && vis.length){
+        gsap.fromTo(vis, { opacity: 0, scale: 0.94, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'power2.out', stagger: 0.04 });
+      }
     });
   });
 
@@ -861,19 +994,18 @@
     charts.forEach(function(c){ c.destroy(); });
     charts = [];
 
-    var c1 = css('--c1'), c2 = css('--c2'), c3 = css('--c3'), c4 = css('--c4');
-    var ink = css('--ink'), mute = css('--mute'), line = css('--line'), elev = css('--bg-elev'), soft = css('--bg-soft');
+    var c1 = css('--c1'), c2 = css('--c2'), c3 = css('--c3'), c4 = css('--c4'), c5 = css('--c5');
+    var ink = css('--ink'), mute = css('--mute'), line = css('--line'), elev = css('--bg-solid'), soft = css('--bg-soft');
 
     Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
     Chart.defaults.color = mute;
     var tip = { backgroundColor: ink, titleColor: elev, bodyColor: elev, padding: 10, cornerRadius: 10 };
 
-    // 1. Blood culture donut
     charts.push(new Chart(document.getElementById('chBloodCulture'), {
       type: 'doughnut',
       data: {
         labels: ['Cấy máu dương tính', 'Cấy máu âm tính'],
-        datasets: [{ data: [11, 49], backgroundColor: [c2, soft], borderColor: elev, borderWidth: 3, borderRadius: 6 }]
+        datasets: [{ data: [11, 49], backgroundColor: [c2, soft], borderColor: elev, borderWidth: 3, borderRadius: 8 }]
       },
       options: {
         cutout: '72%',
@@ -886,21 +1018,18 @@
       }
     }));
 
-    // 2. Pathogens horizontal bar
     charts.push(new Chart(document.getElementById('chPathogens'), {
       type: 'bar',
       data: {
         labels: ['Candida spp.', 'S. haemolyticus', 'E. coli', 'K. pneumoniae', 'E. cloacae', 'S. marcescens', 'K. oxytoca', 'S. gallolyticus'],
         datasets: [{
           data: [3, 2, 1, 1, 1, 1, 1, 1],
-          backgroundColor: [c4, c3, c1, c1, c1, c1, c1, c3],
-          borderRadius: 6,
-          barThickness: 14
+          backgroundColor: [c4, c3, c1, c5, c2, c1, c5, c3],
+          borderRadius: 6, barThickness: 14
         }]
       },
       options: {
-        indexAxis: 'y',
-        maintainAspectRatio: false,
+        indexAxis: 'y', maintainAspectRatio: false,
         scales: {
           x: { beginAtZero: true, max: 4, ticks: { stepSize: 1 }, grid: { color: line }, border: { display: false } },
           y: { grid: { display: false }, ticks: { font: { style: 'italic', size: 11 } } }
@@ -909,7 +1038,6 @@
       }
     }));
 
-    // 3. Antibiogram stacked bar
     charts.push(new Chart(document.getElementById('chAntibiogram'), {
       type: 'bar',
       data: {
@@ -930,7 +1058,6 @@
       }
     }));
 
-    // 4. Multivariable OR bar
     charts.push(new Chart(document.getElementById('chOR'), {
       type: 'bar',
       data: {
@@ -939,13 +1066,11 @@
           label: 'OR hiệu chỉnh',
           data: [8.66, 3.021, 2.065],
           backgroundColor: [c2, c4, c1],
-          borderRadius: 8,
-          barThickness: 18
+          borderRadius: 8, barThickness: 18
         }]
       },
       options: {
-        indexAxis: 'y',
-        maintainAspectRatio: false,
+        indexAxis: 'y', maintainAspectRatio: false,
         scales: {
           x: { beginAtZero: true, max: 10, grid: { color: line }, border: { display: false }, title: { display: true, text: 'Odds Ratio (OR)' } },
           y: { grid: { display: false } }
@@ -984,7 +1109,7 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if(!a) return;
       var u = a.getAttribute('href') || '';
-      if(/\.pdf$/i.test(u)) hit(a.hasAttribute('download') ? 'pdf_download' : 'pdf_open');
+      if(/\.pdf/i.test(u)) hit(a.hasAttribute('download') ? 'pdf_download' : 'pdf_open');
       else if(u.indexOf('tel:')===0) hit('click_call');
       else if(u.indexOf('mailto:')===0) hit('click_mail');
     });
