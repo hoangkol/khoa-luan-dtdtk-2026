@@ -44,7 +44,16 @@
   .tilt>*{transform:translateZ(18px)}
   .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.7;z-index:-1;pointer-events:none;transition:background .6s}
   .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}
+  .word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .06em .16em;margin:-.14em -.06em -.16em}
+  #heroTitle em{font-style:normal;color:var(--c1)}
+  #heroTitle em .word{padding:0 .04em;background:linear-gradient(120deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .bnav{position:fixed;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:.25rem;padding:.35rem;border-radius:999px}
+  .bnav a{padding:.55rem .9rem;border-radius:999px;font-size:.78rem;font-weight:700;color:var(--mute);transition:all .3s}
+  .bnav a.on,.nav-a.on{background:linear-gradient(135deg,#7c6bd6,#d9719a);color:#fff!important}
+  .nav-a{padding:.4rem .9rem;border-radius:999px;transition:all .3s}
+  .cbtn{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-radius:18px;background:var(--glass2);border:1px solid var(--line);transition:transform .25s,border-color .25s;min-height:56px}
+  .cbtn:hover{transform:translateY(-3px);border-color:var(--c1)}
+  .cico{width:2.4rem;height:2.4rem;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
   .word{display:inline-block;will-change:transform}
   .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--c1)}
   .shp{display:inline-block;width:.8rem;height:.8rem;flex:none}
@@ -90,10 +99,11 @@
   <nav class="glass glass-s mx-auto max-w-6xl flex items-center justify-between px-4 sm:px-6 py-2.5" style="border-radius:999px">
     <a href="#top" class="flex items-center gap-2 font-display font-extrabold text-lg"><span class="shp circle" style="background:var(--c1);width:1rem;height:1rem"></span>NLH<span class="mute font-sans font-medium text-sm hidden sm:inline">· Khóa luận 2026</span></a>
     <div class="hidden md:flex items-center gap-6 text-sm font-semibold mute">
-      <a href="#boi-canh" class="hover:text-[var(--c1)] transition">Bối cảnh</a>
-      <a href="#quy-trinh" class="hover:text-[var(--c1)] transition">Quy trình</a>
-      <a href="#ket-qua" class="hover:text-[var(--c1)] transition">Kết quả</a>
-      <a href="#ket-luan" class="hover:text-[var(--c1)] transition">Kết luận</a>
+      <a href="#boi-canh" class="nav-a" data-s="boi-canh">Bối cảnh</a>
+      <a href="#quy-trinh" class="nav-a" data-s="quy-trinh">Quy trình</a>
+      <a href="#ket-qua" class="nav-a" data-s="ket-qua">Kết quả</a>
+      <a href="#ket-luan" class="nav-a" data-s="ket-luan">Kết luận</a>
+      <a href="#lien-he" class="nav-a">Liên hệ</a>
     </div>
     <button id="themeBtn" class="toggle" aria-label="Chuyển chế độ sáng / tối"><i id="themeIco">☀</i></button>
   </nav>
@@ -101,12 +111,12 @@
 
 <main id="top">
 <!-- HERO -->
-<section class="relative min-h-screen flex items-center pt-28 pb-16 px-5 sm:px-8">
+<section class="relative lg:min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-8">
   <div class="mx-auto max-w-6xl w-full grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-7">
       <div class="chip mb-6" data-hero><span class="shp circle" style="background:var(--c3)"></span>Khóa luận tốt nghiệp · Kỹ thuật xét nghiệm y học</div>
-      <h1 class="font-display font-extrabold leading-[1.02] tracking-tight text-[clamp(2.6rem,7.2vw,5.6rem)]" id="heroTitle" aria-label="Tỷ lệ mắc đái tháo đường thai kỳ">
-        Tỷ lệ mắc <em style="color:var(--c1)">đái tháo đường</em> thai kỳ
+      <h1 class="font-display font-extrabold tracking-tight text-[clamp(2.35rem,7.4vw,5.4rem)] leading-[1.12]" id="heroTitle" aria-label="Tỷ lệ mắc đái tháo đường thai kỳ">
+        Tỷ lệ mắc <em>đái tháo đường</em> thai kỳ
       </h1>
       <p class="mt-6 text-lg sm:text-xl mute max-w-xl" data-hero>và một số yếu tố liên quan tại <b style="color:var(--ink)">Bệnh viện Đa khoa Thiện Hạnh</b>, năm 2026.</p>
       <div class="mt-9 flex flex-wrap gap-3" data-hero>
@@ -115,31 +125,32 @@
         <a class="btn btn-ghost" download href="web%20trung%20bay%20khoa%20luan%20HOANG%202026/Khoaluan_NguyenLeHoang_wtk.pdf">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Tải file PDF</a>
       </div>
-      <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm mute" data-hero>
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm mute" data-hero>
+        <img src="portrait.jpg" alt="Chân dung Nguyễn Lê Hoàng" width="56" height="56" class="w-14 h-14 rounded-full object-cover" style="object-position:50% 25%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c1)">
         <div><span class="block text-[11px] uppercase tracking-widest">Sinh viên</span><b style="color:var(--ink)">Nguyễn Lê Hoàng</b></div>
         <div><span class="block text-[11px] uppercase tracking-widest">Giảng viên hướng dẫn</span><b style="color:var(--ink)">ThS. Lê Thị Xuân Quyên</b></div>
         <div><span class="block text-[11px] uppercase tracking-widest">Trường</span><b style="color:var(--ink)">ĐH Tây Nguyên · Khoa Y Dược</b></div>
       </div>
     </div>
-    <div class="lg:col-span-5 relative h-[430px] sm:h-[470px] mb-6" id="heroCards">
-      <div class="glass tilt absolute right-0 top-0 w-[78%] p-7" data-float="14">
+    <div class="lg:col-span-5 relative grid grid-cols-2 gap-3 lg:block lg:h-[470px]" id="heroCards">
+      <div class="glass tilt col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] p-6 sm:p-7" data-float="8">
         <div class="eyebrow">Tỷ lệ hiện mắc</div>
         <div class="num text-[clamp(4rem,9vw,6.5rem)] mt-2" style="color:var(--c1)"><span class="count" data-to="27.2" data-dec="1">0</span><span class="text-[.5em]">%</span></div>
         <div class="mute text-sm mt-2">KTC 95%: 21,5% – 32,9%</div>
       </div>
-      <div class="glass tilt absolute left-0 top-[40%] w-[58%] p-5" data-float="-12">
+      <div class="glass tilt lg:absolute lg:left-0 lg:top-[42%] lg:w-[58%] p-5" data-float="-6">
         <div class="eyebrow" style="color:var(--c2)">Cỡ mẫu</div>
         <div class="num text-5xl mt-1"><span class="count" data-to="239">0</span></div>
         <div class="mute text-sm mt-1">thai phụ · OGTT 75 g</div>
       </div>
-      <div class="glass tilt absolute right-0 bottom-0 w-[56%] p-5" data-float="10">
+      <div class="glass tilt lg:absolute lg:right-0 lg:bottom-0 lg:w-[52%] p-5" data-float="6">
         <div class="eyebrow" style="color:var(--c3)">Yếu tố độc lập</div>
         <div class="num text-5xl mt-1"><span class="count" data-to="3">0</span></div>
         <div class="mute text-sm mt-1">tuổi · chiều cao · tăng huyết áp</div>
       </div>
     </div>
   </div>
-  <a href="#boi-canh" class="hidden xl:flex absolute bottom-3 left-1/2 -translate-x-1/2 mute text-xs tracking-[.3em] uppercase flex flex-col items-center gap-2">Cuộn xuống<span class="block w-px h-8" style="background:linear-gradient(var(--c1),transparent)"></span></a>
+  <a href="#boi-canh" class="hidden 2xl:flex absolute bottom-3 left-1/2 -translate-x-1/2 mute text-xs tracking-[.3em] uppercase flex flex-col items-center gap-2">Cuộn xuống<span class="block w-px h-8" style="background:linear-gradient(var(--c1),transparent)"></span></a>
 </section>
 
 <div class="overflow-hidden py-4 border-y" style="border-color:var(--line)">
@@ -219,7 +230,7 @@
         <div class="mt-5 h-1.5 rounded-full overflow-hidden" style="background:var(--bg2)"><div id="stepBar" class="h-full rounded-full" style="width:20%;background:linear-gradient(90deg,#7c6bd6,#d9719a);transition:width .5s"></div></div>
       </div>
       <div class="lg:col-span-7 reveal">
-        <div class="glass p-7 sm:p-9 min-h-[380px]" id="stepPanel"></div>
+        <div class="glass p-5 sm:p-9 min-h-[420px]" id="stepPanel" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -371,7 +382,7 @@
       <div class="glass tilt reveal md:col-span-6 p-8 sm:p-10 mt-2" id="author">
         <div class="grid md:grid-cols-12 gap-8 items-center">
           <div class="md:col-span-4 flex md:justify-center">
-            <div class="w-40 h-40 rounded-[2.2rem] grid place-items-center font-display font-extrabold text-6xl text-white" style="background:linear-gradient(135deg,#7c6bd6,#d9719a 60%,#f6b8a2);box-shadow:0 24px 40px -18px rgba(124,107,214,.7)">NH</div>
+            <div class="p-1.5 rounded-[2.4rem]" style="background:linear-gradient(135deg,#7c6bd6,#d9719a 60%,#f6b8a2);box-shadow:0 24px 40px -18px rgba(124,107,214,.7)"><img src="portrait.jpg" alt="Chân dung Nguyễn Lê Hoàng" loading="lazy" width="270" height="369" class="w-40 h-52 sm:w-44 sm:h-56 rounded-[2rem] object-cover" style="object-position:50% 20%"></div>
           </div>
           <div class="md:col-span-8">
             <div class="eyebrow">Tác giả</div>
@@ -383,7 +394,12 @@
               <div><span class="block text-[11px] uppercase tracking-widest mute">Địa điểm nghiên cứu</span><b>BVĐK Thiện Hạnh, Đắk Lắk</b></div>
               <div><span class="block text-[11px] uppercase tracking-widest mute">Hoàn thành</span><b>Tháng 6 năm 2026</b></div>
             </div>
-            <div class="mt-7 flex flex-wrap gap-3">
+            <div id="lien-he" class="eyebrow mt-8 scroll-mt-28">Liên hệ</div>
+            <div class="grid sm:grid-cols-2 gap-3 mt-3">
+              <a class="cbtn" href="tel:0911119512"><span class="cico" style="background:var(--c3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><span class="block text-[11px] uppercase tracking-widest mute">Điện thoại</span><b>0911 119 512</b></span></a>
+              <a class="cbtn" href="mailto:theboyhoang@gmail.com"><span class="cico" style="background:var(--c1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="min-w-0"><span class="block text-[11px] uppercase tracking-widest mute">Email</span><b class="break-all">theboyhoang@gmail.com</b></span></a>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-3">
               <a class="btn btn-primary" target="_blank" rel="noopener" href="web%20trung%20bay%20khoa%20luan%20HOANG%202026/Khoaluan_NguyenLeHoang_wtk.pdf">Đọc toàn văn khóa luận</a>
               <a class="btn btn-ghost" href="#top">Về đầu trang ↑</a>
             </div>
@@ -395,7 +411,8 @@
 </section>
 </main>
 
-<footer class="px-5 py-10 text-center text-sm mute border-t" style="border-color:var(--line)">
+<nav class="bnav glass glass-s md:hidden" id="bnav" aria-label="Điều hướng nhanh"><a href="#boi-canh" data-s="boi-canh">Bối cảnh</a><a href="#quy-trinh" data-s="quy-trinh">Quy trình</a><a href="#ket-qua" data-s="ket-qua">Kết quả</a><a href="#ket-luan" data-s="ket-luan">Tác giả</a></nav>
+<footer class="px-5 pt-10 pb-28 md:pb-10 text-center text-sm mute border-t" style="border-color:var(--line)">
   © 2026 Nguyễn Lê Hoàng · Trường Đại học Tây Nguyên · Dữ liệu trích từ khóa luận tốt nghiệp.
 </footer>
 
@@ -497,10 +514,10 @@
 
   /* ---------- Timeline ---------- */
   var STEPS=[
-    {t:'Thiết kế & địa điểm',tag:'Nghiên cứu cắt ngang mô tả',pts:[['Thời gian','Tháng 3 – tháng 5/2026'],['Địa điểm','Bệnh viện Đa khoa Thiện Hạnh, Đắk Lắk'],['Đạo đức','Được Hội đồng Khoa Y Dược và Ban Giám đốc BV chấp thuận']],big:'3 tháng',sub:'thu thập số liệu'},
+    {t:'Thiết kế & địa điểm',tag:'Nghiên cứu cắt ngang mô tả',pts:[['Thời gian','Tháng 3 – tháng 5/2026'],['Địa điểm','Bệnh viện Đa khoa Thiện Hạnh, Đắk Lắk']],big:'3 tháng',sub:'thu thập số liệu'},
     {t:'Chọn mẫu',tag:'Chọn mẫu thuận tiện liên tục',pts:[['Công thức','Ước lượng một tỷ lệ: p = 0,17 · d = 0,05 · Z = 1,96 → n = 217'],['Dự trù +10%','217 × 1,1 → 239 thai phụ'],['Tiêu chuẩn chọn','≥ 18 tuổi, tuần thai 24–28, có chỉ định OGTT, tự nguyện'],['Loại trừ','ĐTĐ trước thai kỳ, bệnh/ thuốc ảnh hưởng chuyển hóa glucose, không hoàn thành OGTT']],big:'239',sub:'thai phụ'},
     {t:'Thu thập thông tin',tag:'Phiếu khảo sát + hồ sơ',pts:[['Công cụ','Bộ câu hỏi có cấu trúc, đã thử nghiệm trên nhóm nhỏ'],['Nhóm biến','Nhân khẩu – xã hội, thể chất, tiền sử sản khoa & bệnh tật, lối sống'],['Kiểm soát sai lệch','Tập huấn, giám sát hàng tuần, đối chiếu sổ khám thai']],big:'5',sub:'nhóm biến số'},
-    {t:'Xét nghiệm OGTT 75 g',tag:'Nghiệm phẩm: huyết tương tĩnh mạch',pts:[['3 mốc lấy nghiệm phẩm','Lúc đói · 1 giờ · 2 giờ sau uống 75 g glucose'],['Phương pháp','Hexokinase – đo quang NADH 340/660 nm'],['Thiết bị','Beckman Coulter AU DxC 700 + nội kiểm 2 mức (±2SD, luật Westgard)'],['Chẩn đoán ĐTĐTK','≥ 1 mốc vượt: 5,1 · 10,0 · 8,5 mmol/L']],big:'3',sub:'mẫu / thai phụ'},
+    {t:'Xét nghiệm OGTT 75 g',tag:'Nghiệm phẩm: huyết tương tĩnh mạch',pts:[['3 mốc lấy nghiệm phẩm','Lúc đói → 1 giờ → 2 giờ sau khi uống 75 g glucose'],['Phương pháp','Hexokinase – đo quang NADH 340/660 nm'],['Thiết bị','Beckman Coulter AU DxC 700 + nội kiểm 2 mức (±2SD, luật Westgard)'],['Chẩn đoán ĐTĐTK','<div class="mute text-sm mb-2">Dương tính khi <b style="color:var(--ink)">ít nhất 1</b> mốc đạt ngưỡng (mmol/L):</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="cbtn !p-3 !min-h-0 !gap-2"><span class="shp circle" style="background:var(--c1)"></span><span class="text-sm">Lúc đói<br><b>≥ 5,1</b></span></div><div class="cbtn !p-3 !min-h-0 !gap-2"><span class="shp square" style="background:var(--c2)"></span><span class="text-sm">1 giờ<br><b>≥ 10,0</b></span></div><div class="cbtn !p-3 !min-h-0 !gap-2"><span class="shp tri" style="background:var(--c3)"></span><span class="text-sm">2 giờ<br><b>≥ 8,5</b></span></div></div>']],big:'3',sub:'mẫu / thai phụ'},
     {t:'Phân tích số liệu',tag:'IBM SPSS 27.0',pts:[['Mô tả','Tần số, %, trung vị (IQR) sau kiểm định Kolmogorov–Smirnov'],['So sánh','χ² / Fisher, T-test / Mann–Whitney U'],['Mô hình','Hồi quy logistic đa biến → OR hiệu chỉnh, KTC 95%'],['Ý nghĩa','p < 0,05']],big:'p<0,05',sub:'mức ý nghĩa'}
   ];
   var panel=document.getElementById('stepPanel'),bar=document.getElementById('stepBar'),stepEls=Array.from(document.querySelectorAll('.step'));
@@ -513,6 +530,12 @@
   }
   stepEls.forEach(function(s){ s.addEventListener('click',function(){showStep(parseInt(s.dataset.i,10));}); s.addEventListener('mouseenter',function(){ if(window.matchMedia('(hover:hover)').matches) showStep(parseInt(s.dataset.i,10)); }); });
   showStep(0);
+
+  var navLinks=document.querySelectorAll('[data-s]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navLinks.forEach(function(a){a.classList.toggle('on',a.dataset.s===e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    ['boi-canh','quy-trinh','ket-qua','ket-luan'].forEach(function(id){io.observe(document.getElementById(id));});
+  }
 
   /* ---------- Charts ---------- */
   var charts=[];
