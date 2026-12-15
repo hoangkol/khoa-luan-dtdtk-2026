@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Thống kê truy cập · Khóa luận Nguyễn Lê Hoàng</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>(function(){try{localStorage.setItem('nostat','1');if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+<style>
+:root{--bg:#faf6f1;--ink:#2b2540;--mute:#6f6886;--line:rgba(43,37,64,.1);--glass:rgba(255,255,255,.7);--c1:#7c6bd6;--c2:#e8806a;--c3:#3fae93;--c4:#d9719a}
+.dark{--bg:#14121c;--ink:#efeaf7;--mute:#a9a2c0;--line:rgba(239,234,247,.12);--glass:rgba(40,35,62,.6);--c1:#a898f5;--c2:#ff9d86;--c3:#6fd6b9;--c4:#f58db4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:1.2rem}
+.wrap{max-width:1000px;margin:0 auto}h1{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(1.8rem,5vw,2.8rem);margin:.3rem 0}
+.mute{color:var(--mute)}.grid{display:grid;gap:12px;margin-top:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px 20px;backdrop-filter:blur(14px)}
+.big{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:2.6rem;line-height:1.05}
+.lab{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem}.row b{margin-left:auto}
+.shp{width:.8rem;height:.8rem;flex:none}.circle{border-radius:50%}.square{border-radius:2px}.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}.dia{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.track{height:.5rem;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.fill{height:100%;border-radius:9px;transition:width .8s}
+a{color:var(--c1);font-weight:600}.err{color:var(--c2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="./">← Về trang khóa luận</a>
+  <h1>Thống kê truy cập</h1>
+  <div class="mute" style="font-size:.9rem">Ẩn danh · không cookie · tự làm mới mỗi 30 giây · <span id="upd">đang tải…</span></div>
+  <div class="mute" style="font-size:.8rem;margin-top:4px">Trình duyệt này đã được đánh dấu để không tính lượt xem của chính bạn.</div>
+
+  <div class="grid g4">
+    <div class="card"><div class="lab">Lượt xem</div><div class="big" id="views" style="color:var(--c1)">–</div></div>
+    <div class="card"><div class="lab">Khách (ước tính)</div><div class="big" id="visitors" style="color:var(--c2)">–</div></div>
+    <div class="card"><div class="lab">Đọc đến kết quả</div><div class="big" id="reach_ket_qua" style="color:var(--c3)">–</div><div class="mute" style="font-size:.8rem" id="pctRes"></div></div>
+    <div class="card"><div class="lab">Mở / tải PDF</div><div class="big" id="pdf" style="color:var(--c4)">–</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><div class="lab">Thiết bị</div><div id="dev"></div></div>
+    <div class="card"><div class="lab">Nguồn truy cập</div><div id="ref"></div></div>
+    <div class="card"><div class="lab">Mức độ cuộn trang</div><div id="reach"></div></div>
+    <div class="card"><div class="lab">Hành động</div><div id="act"></div></div>
+  </div>
+  <p class="mute" style="font-size:.78rem;margin-top:20px">“Khách” đếm mỗi trình duyệt một lần (lưu cờ trong localStorage, không dùng cookie), nên có thể lệch nếu người xem xoá dữ liệu hoặc đổi thiết bị.</p>
+</div>
+<script>
+var NS='hoangkol-khoaluan2026',G='https://abacus.jasoncameron.dev/get/'+NS+'/';
+var keys=['views','visitors','dev_mobile','dev_tablet','dev_desktop','ref_direct','ref_search','ref_social','ref_other','reach_quy_trinh','reach_ket_qua','reach_ket_luan','pdf_open','pdf_download','click_call','click_mail','theme_dark'];
+function get(k){return fetch(G+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return j.value||0;}).catch(function(){return null;});}
+var f=function(n){return n==null?'–':Number(n).toLocaleString('vi-VN');};
+function rows(el,items,total){
+  document.getElementById(el).innerHTML=items.map(function(i){var p=total?Math.round(i[1]/total*100):0;
+    return '<div class="row"><span class="shp '+i[3]+'" style="background:var('+i[2]+')"></span>'+i[0]+'<b>'+f(i[1])+' · '+p+'%</b></div><div class="track"><div class="fill" style="width:'+p+'%;background:var('+i[2]+')"></div></div>';}).join('');
+}
+function load(){
+  Promise.all(keys.map(get)).then(function(v){
+    var d={};keys.forEach(function(k,i){d[k]=v[i]||0;});
+    if(v.every(function(x){return x===null;})){document.getElementById('upd').innerHTML='<span class="err">Không kết nối được dịch vụ đếm</span>';return;}
+    document.getElementById('views').textContent=f(d.views);
+    document.getElementById('visitors').textContent=f(d.visitors);
+    document.getElementById('reach_ket_qua').textContent=f(d.reach_ket_qua);
+    document.getElementById('pctRes').textContent=d.views?Math.round(d.reach_ket_qua/d.views*100)+'% số lượt xem':'';
+    document.getElementById('pdf').textContent=f(d.pdf_open)+' / '+f(d.pdf_download);
+    var dt=d.dev_mobile+d.dev_tablet+d.dev_desktop;
+    rows('dev',[['Điện thoại',d.dev_mobile,'--c1','circle'],['Máy tính bảng',d.dev_tablet,'--c2','square'],['Máy tính',d.dev_desktop,'--c3','tri']],dt);
+    var rt=d.ref_direct+d.ref_search+d.ref_social+d.ref_other;
+    rows('ref',[['Trực tiếp / chia sẻ link',d.ref_direct,'--c1','circle'],['Tìm kiếm',d.ref_search,'--c2','square'],['Mạng xã hội',d.ref_social,'--c3','tri'],['Khác',d.ref_other,'--c4','dia']],rt);
+    rows('reach',[['Quy trình',d.reach_quy_trinh,'--c1','circle'],['Kết quả',d.reach_ket_qua,'--c2','square'],['Kết luận / tác giả',d.reach_ket_luan,'--c3','tri']],d.views);
+    rows('act',[['Mở PDF',d.pdf_open,'--c1','circle'],['Tải PDF',d.pdf_download,'--c2','square'],['Bấm gọi',d.click_call,'--c3','tri'],['Bấm gửi mail',d.click_mail,'--c4','dia'],['Bật chế độ tối',d.theme_dark,'--c1','circle']],Math.max(d.views,1));
+    document.getElementById('upd').textContent='cập nhật '+new Date().toLocaleTimeString('vi-VN');
+  });
+}
+load();setInterval(load,30000);
+</script>
+</body>
+</html>
