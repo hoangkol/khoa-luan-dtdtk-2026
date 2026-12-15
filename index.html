@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi" class="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tỷ lệ mắc đái tháo đường thai kỳ · Khóa luận Nguyễn Lê Hoàng 2026</title>
+<meta name="description" content="Khóa luận tốt nghiệp: Tỷ lệ mắc bệnh đái tháo đường thai kỳ và một số yếu tố liên quan tại Bệnh viện Đa khoa Thiện Hạnh, năm 2026 — Nguyễn Lê Hoàng, ĐH Tây Nguyên.">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c6bd6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f6b8a2'/%3E%3C/svg%3E">
+<script>
+  (function(){var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{display:['Fraunces','serif'],sans:['"Plus Jakarta Sans"','system-ui','sans-serif']}}}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#faf6f1; --bg2:#f3ece4; --ink:#2b2540; --mute:#6f6886; --line:rgba(43,37,64,.10);
+    --glass:rgba(255,255,255,.58); --glass2:rgba(255,255,255,.78);
+    --lav:#b8a9e8; --peach:#f6b8a2; --mint:#9fd8c3; --rose:#f1a7c0; --sky:#a9cfee; --butter:#f3dc9b;
+    --c1:#7c6bd6; --c2:#e8806a; --c3:#3fae93; --c4:#d9719a;
+    --shadow:0 20px 50px -20px rgba(80,60,140,.28);
+    --blob1:#d9cffb; --blob2:#ffd9c9; --blob3:#c9efe0;
+  }
+  .dark{
+    --bg:#14121c; --bg2:#1b1827; --ink:#efeaf7; --mute:#a9a2c0; --line:rgba(239,234,247,.12);
+    --glass:rgba(40,35,62,.55); --glass2:rgba(52,46,80,.72);
+    --c1:#a898f5; --c2:#ff9d86; --c3:#6fd6b9; --c4:#f58db4;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+    --blob1:#3b2f77; --blob2:#6b3a3a; --blob3:#1f5a4b;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;transition:background .6s ease,color .6s ease;overflow-x:hidden}
+  .font-display{font-family:'Fraunces',serif}
+  .glass{background:var(--glass);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px;transition:background .6s,border-color .6s}
+  .glass-s{background:var(--glass2)}
+  .mute{color:var(--mute)}
+  .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease-out}
+  .tilt>*{transform:translateZ(18px)}
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.7;z-index:-1;pointer-events:none;transition:background .6s}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}
+  .word{display:inline-block;will-change:transform}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--c1)}
+  .shp{display:inline-block;width:.8rem;height:.8rem;flex:none}
+  .shp.circle{border-radius:50%}
+  .shp.square{border-radius:2px}
+  .shp.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .shp.dia{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .25s,box-shadow .25s,background .3s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-primary{background:linear-gradient(135deg,#7c6bd6,#d9719a);color:#fff;box-shadow:0 14px 30px -10px rgba(124,107,214,.6)}
+  .btn-ghost{background:var(--glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(12px)}
+  .chip{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--glass);border:1px solid var(--line)}
+  .step{cursor:pointer;transition:all .35s}
+  .step .dot{transition:all .35s;background:var(--bg2);border:2px solid var(--line)}
+  .step.active .dot{background:linear-gradient(135deg,#7c6bd6,#d9719a);border-color:transparent;color:#fff;transform:scale(1.15);box-shadow:0 10px 24px -8px rgba(124,107,214,.7)}
+  .step.active .lbl{color:var(--ink)}
+  .step .lbl{color:var(--mute);transition:color .3s}
+  .panel{animation:pin .5s ease both}
+  @keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .toggle{width:3.4rem;height:1.9rem;border-radius:999px;background:var(--glass2);border:1px solid var(--line);position:relative;transition:background .4s}
+  .toggle i{position:absolute;top:.17rem;left:.2rem;width:1.5rem;height:1.5rem;border-radius:50%;background:linear-gradient(135deg,#f6c177,#f1a7c0);transition:transform .45s cubic-bezier(.6,-.3,.3,1.4),background .4s;display:grid;place-items:center;font-size:.8rem}
+  .dark .toggle i{transform:translateX(1.5rem);background:linear-gradient(135deg,#8d7df0,#4a3f8f)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#7c6bd6,#d9719a,#f6b8a2);z-index:60}
+  .num{font-family:'Fraunces',serif;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .marquee{display:flex;gap:2.5rem;white-space:nowrap;animation:mq 34s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  canvas{max-width:100%}
+  .bar-track{height:.6rem;border-radius:99px;background:var(--bg2);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px}
+  @media (prefers-reduced-motion:reduce){.marquee{animation:none}html{scroll-behavior:auto}}
+  ::selection{background:var(--lav);color:#201a3a}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="blob" style="width:46vw;height:46vw;left:-12vw;top:-10vw;background:var(--blob1)" data-par="40"></div>
+<div class="blob" style="width:38vw;height:38vw;right:-10vw;top:30vh;background:var(--blob2)" data-par="-60"></div>
+<div class="blob" style="width:40vw;height:40vw;left:20vw;bottom:-18vw;background:var(--blob3)" data-par="30"></div>
+<div class="grain"></div>
+
+<!-- NAV -->
+<header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6">
+  <nav class="glass glass-s mx-auto max-w-6xl flex items-center justify-between px-4 sm:px-6 py-2.5" style="border-radius:999px">
+    <a href="#top" class="flex items-center gap-2 font-display font-extrabold text-lg"><span class="shp circle" style="background:var(--c1);width:1rem;height:1rem"></span>NLH<span class="mute font-sans font-medium text-sm hidden sm:inline">· Khóa luận 2026</span></a>
+    <div class="hidden md:flex items-center gap-6 text-sm font-semibold mute">
+      <a href="#boi-canh" class="hover:text-[var(--c1)] transition">Bối cảnh</a>
+      <a href="#quy-trinh" class="hover:text-[var(--c1)] transition">Quy trình</a>
+      <a href="#ket-qua" class="hover:text-[var(--c1)] transition">Kết quả</a>
+      <a href="#ket-luan" class="hover:text-[var(--c1)] transition">Kết luận</a>
+    </div>
+    <button id="themeBtn" class="toggle" aria-label="Chuyển chế độ sáng / tối"><i id="themeIco">☀</i></button>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center pt-28 pb-16 px-5 sm:px-8">
+  <div class="mx-auto max-w-6xl w-full grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7">
+      <div class="chip mb-6" data-hero><span class="shp circle" style="background:var(--c3)"></span>Khóa luận tốt nghiệp · Kỹ thuật xét nghiệm y học</div>
+      <h1 class="font-display font-extrabold leading-[1.02] tracking-tight text-[clamp(2.6rem,7.2vw,5.6rem)]" id="heroTitle" aria-label="Tỷ lệ mắc đái tháo đường thai kỳ">
+        Tỷ lệ mắc <em style="color:var(--c1)">đái tháo đường</em> thai kỳ
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl mute max-w-xl" data-hero>và một số yếu tố liên quan tại <b style="color:var(--ink)">Bệnh viện Đa khoa Thiện Hạnh</b>, năm 2026.</p>
+      <div class="mt-9 flex flex-wrap gap-3" data-hero>
+        <a class="btn btn-primary" id="viewPdf" target="_blank" rel="noopener" href="web%20trung%20bay%20khoa%20luan%20HOANG%202026/Khoaluan_NguyenLeHoang_wtk.pdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Xem khóa luận</a>
+        <a class="btn btn-ghost" download href="web%20trung%20bay%20khoa%20luan%20HOANG%202026/Khoaluan_NguyenLeHoang_wtk.pdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Tải file PDF</a>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm mute" data-hero>
+        <div><span class="block text-[11px] uppercase tracking-widest">Sinh viên</span><b style="color:var(--ink)">Nguyễn Lê Hoàng</b></div>
+        <div><span class="block text-[11px] uppercase tracking-widest">Giảng viên hướng dẫn</span><b style="color:var(--ink)">ThS. Lê Thị Xuân Quyên</b></div>
+        <div><span class="block text-[11px] uppercase tracking-widest">Trường</span><b style="color:var(--ink)">ĐH Tây Nguyên · Khoa Y Dược</b></div>
+      </div>
+    </div>
+    <div class="lg:col-span-5 relative h-[360px] sm:h-[420px]" id="heroCards">
+      <div class="glass tilt absolute right-0 top-0 w-[78%] p-7" data-float="14">
+        <div class="eyebrow">Tỷ lệ hiện mắc</div>
+        <div class="num text-[clamp(4rem,9vw,6.5rem)] mt-2" style="color:var(--c1)"><span class="count" data-to="27.2" data-dec="1">0</span><span class="text-[.5em]">%</span></div>
+        <div class="mute text-sm mt-2">KTC 95%: 21,5% – 32,9%</div>
+      </div>
+      <div class="glass tilt absolute left-0 top-[44%] w-[56%] p-5" data-float="-12">
+        <div class="eyebrow" style="color:var(--c2)">Cỡ mẫu</div>
+        <div class="num text-5xl mt-1"><span class="count" data-to="239">0</span></div>
+        <div class="mute text-sm mt-1">thai phụ · OGTT 75 g</div>
+      </div>
+      <div class="glass tilt absolute right-3 bottom-0 w-[50%] p-5" data-float="10">
+        <div class="eyebrow" style="color:var(--c3)">Yếu tố độc lập</div>
+        <div class="num text-5xl mt-1"><span class="count" data-to="3">0</span></div>
+        <div class="mute text-sm mt-1">tuổi · chiều cao · tăng huyết áp</div>
+      </div>
+    </div>
+  </div>
+  <a href="#boi-canh" class="absolute bottom-6 left-1/2 -translate-x-1/2 mute text-xs tracking-[.3em] uppercase flex flex-col items-center gap-2">Cuộn xuống<span class="block w-px h-8" style="background:linear-gradient(var(--c1),transparent)"></span></a>
+</section>
+
+<div class="overflow-hidden py-4 border-y" style="border-color:var(--line)">
+  <div class="marquee font-display text-2xl sm:text-3xl mute">
+    <span>Đái tháo đường thai kỳ</span><span style="color:var(--c1)">●</span><span>OGTT 75 g</span><span style="color:var(--c2)">■</span><span>Nghiệm phẩm huyết tương</span><span style="color:var(--c3)">▲</span><span>Hexokinase</span><span style="color:var(--c4)">◆</span>
+    <span>Đái tháo đường thai kỳ</span><span style="color:var(--c1)">●</span><span>OGTT 75 g</span><span style="color:var(--c2)">■</span><span>Nghiệm phẩm huyết tương</span><span style="color:var(--c3)">▲</span><span>Hexokinase</span><span style="color:var(--c4)">◆</span>
+  </div>
+</div>
+
+<!-- BỐI CẢNH & MỤC TIÊU -->
+<section id="boi-canh" class="px-5 sm:px-8 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="eyebrow">01 · Bối cảnh &amp; mục tiêu</div>
+    <h2 class="kin font-display font-extrabold text-[clamp(2rem,5vw,3.6rem)] leading-tight mt-3 max-w-3xl">Một căn bệnh thầm lặng đang tăng nhanh ở Đông Nam Á.</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-4 mt-12 auto-rows-[minmax(150px,auto)]">
+      <div class="glass tilt reveal col-span-2 md:col-span-3 md:row-span-2 p-7 flex flex-col justify-between">
+        <div class="flex items-center gap-2 eyebrow"><span class="shp circle" style="background:var(--c1)"></span>Đông Nam Á · IDF 2024</div>
+        <div>
+          <div class="num text-[clamp(4.5rem,11vw,8rem)]" style="color:var(--c1)"><span class="count" data-to="27.8" data-dec="1">0</span><span class="text-[.45em]">%</span></div>
+          <p class="mute mt-2">ca sinh sống chịu ảnh hưởng của tăng đường huyết thai kỳ — cao nhất thế giới.</p>
+        </div>
+        <div class="bar-track mt-5"><div class="bar-fill" data-w="27.8" style="background:var(--c1);width:0"></div></div>
+      </div>
+      <div class="glass tilt reveal col-span-1 md:col-span-3 p-6">
+        <div class="eyebrow" style="color:var(--c2)"><span class="shp square mr-1" style="background:var(--c2)"></span>Toàn cầu</div>
+        <div class="num text-5xl mt-2"><span class="count" data-to="19.7" data-dec="1">0</span>%</div>
+        <p class="mute text-sm mt-1">≈ 23 triệu ca sinh sống năm 2024</p>
+      </div>
+      <div class="glass tilt reveal col-span-1 md:col-span-3 p-6">
+        <div class="eyebrow" style="color:var(--c3)"><span class="shp tri mr-1" style="background:var(--c3)"></span>Việt Nam</div>
+        <div class="flex items-baseline gap-2 mt-2 num text-5xl"><span>3–4</span><span class="text-2xl mute">%</span><span class="text-2xl" style="color:var(--c3)">→</span><span><span class="count" data-to="20">0</span></span><span class="text-2xl mute">%</span></div>
+        <p class="mute text-sm mt-1">từ 2001–2004 đến 2017</p>
+      </div>
+      <div class="glass tilt reveal col-span-2 md:col-span-3 p-6 flex gap-4 items-start" style="background:linear-gradient(135deg,rgba(124,107,214,.18),rgba(217,113,154,.14))">
+        <div class="shp dia mt-1" style="background:var(--c4);width:1.4rem;height:1.4rem"></div>
+        <div><div class="font-display font-bold text-xl">Khoảng trống dữ liệu</div><p class="mute text-sm mt-1">Chưa có nghiên cứu toàn diện về tỷ lệ ĐTĐTK và yếu tố nguy cơ tại Bệnh viện Đa khoa Thiện Hạnh.</p></div>
+      </div>
+      <div class="glass tilt reveal col-span-2 md:col-span-3 p-6">
+        <div class="eyebrow">Hệ lụy</div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="chip">Tiền sản giật</span><span class="chip">Thai to</span><span class="chip">Hạ đường huyết sơ sinh</span><span class="chip">Mổ lấy thai</span><span class="chip">ĐTĐ type 2 sau sinh ~50%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <div class="glass tilt reveal p-8 relative overflow-hidden">
+        <div class="num text-8xl absolute -right-2 -top-4 opacity-10">1</div>
+        <div class="eyebrow">Mục tiêu 1</div>
+        <p class="font-display text-2xl font-semibold mt-3 leading-snug">Xác định tỷ lệ mắc ĐTĐTK ở thai phụ đến khám tại Bệnh viện Đa khoa Thiện Hạnh, năm 2026.</p>
+      </div>
+      <div class="glass tilt reveal p-8 relative overflow-hidden">
+        <div class="num text-8xl absolute -right-2 -top-4 opacity-10">2</div>
+        <div class="eyebrow" style="color:var(--c2)">Mục tiêu 2</div>
+        <p class="font-display text-2xl font-semibold mt-3 leading-snug">Mô tả một số yếu tố liên quan đến ĐTĐTK ở nhóm đối tượng nghiên cứu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUY TRÌNH -->
+<section id="quy-trinh" class="px-5 sm:px-8 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="eyebrow">02 · Quy trình nghiên cứu</div>
+    <h2 class="kin font-display font-extrabold text-[clamp(2rem,5vw,3.6rem)] leading-tight mt-3 max-w-3xl">Từ nghiệm phẩm máu tĩnh mạch đến mô hình hồi quy.</h2>
+
+    <div class="grid lg:grid-cols-12 gap-6 mt-12">
+      <div class="lg:col-span-5 reveal">
+        <ol class="relative space-y-2" id="steps">
+          <li class="step active flex items-center gap-4 p-3 rounded-2xl" data-i="0"><span class="dot grid place-items-center w-11 h-11 rounded-full font-bold">1</span><span class="lbl font-semibold">Thiết kế &amp; địa điểm</span></li>
+          <li class="step flex items-center gap-4 p-3 rounded-2xl" data-i="1"><span class="dot grid place-items-center w-11 h-11 rounded-full font-bold">2</span><span class="lbl font-semibold">Chọn mẫu</span></li>
+          <li class="step flex items-center gap-4 p-3 rounded-2xl" data-i="2"><span class="dot grid place-items-center w-11 h-11 rounded-full font-bold">3</span><span class="lbl font-semibold">Thu thập thông tin</span></li>
+          <li class="step flex items-center gap-4 p-3 rounded-2xl" data-i="3"><span class="dot grid place-items-center w-11 h-11 rounded-full font-bold">4</span><span class="lbl font-semibold">Xét nghiệm OGTT 75 g</span></li>
+          <li class="step flex items-center gap-4 p-3 rounded-2xl" data-i="4"><span class="dot grid place-items-center w-11 h-11 rounded-full font-bold">5</span><span class="lbl font-semibold">Phân tích số liệu</span></li>
+        </ol>
+        <div class="mt-5 h-1.5 rounded-full overflow-hidden" style="background:var(--bg2)"><div id="stepBar" class="h-full rounded-full" style="width:20%;background:linear-gradient(90deg,#7c6bd6,#d9719a);transition:width .5s"></div></div>
+      </div>
+      <div class="lg:col-span-7 reveal">
+        <div class="glass p-7 sm:p-9 min-h-[380px]" id="stepPanel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KẾT QUẢ -->
+<section id="ket-qua" class="px-5 sm:px-8 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="eyebrow">03 · Kết quả &amp; biểu đồ</div>
+    <h2 class="kin font-display font-extrabold text-[clamp(2rem,5vw,3.6rem)] leading-tight mt-3 max-w-3xl">Cứ 4 thai phụ, hơn 1 người mắc đái tháo đường thai kỳ.</h2>
+
+    <!-- Hàng 1 -->
+    <div class="grid md:grid-cols-12 gap-4 mt-12">
+      <div class="glass tilt reveal md:col-span-5 p-7">
+        <div class="eyebrow">Tỷ lệ hiện mắc (n = 239)</div>
+        <div class="relative mx-auto mt-4" style="max-width:300px">
+          <canvas id="chDonut" aria-label="Biểu đồ tròn tỷ lệ mắc ĐTĐTK" role="img"></canvas>
+          <div class="absolute inset-0 grid place-items-center pointer-events-none"><div class="text-center"><div class="num text-5xl" style="color:var(--c1)"><span class="count" data-to="27.2" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">65 / 239 ca</div></div></div>
+        </div>
+        <div class="flex justify-center gap-5 mt-5 text-sm font-semibold">
+          <span class="flex items-center gap-2"><span class="shp circle" style="background:var(--c1)"></span>Mắc · 65</span>
+          <span class="flex items-center gap-2"><span class="shp circle" style="background:var(--lav);opacity:.55"></span>Không mắc · 174</span>
+        </div>
+      </div>
+
+      <div class="glass tilt reveal md:col-span-7 p-7">
+        <div class="eyebrow" style="color:var(--c2)">Vượt ngưỡng chẩn đoán theo mốc OGTT</div>
+        <p class="mute text-sm mt-1">Mốc 2 giờ phát hiện nhiều nhất — đừng bỏ sót.</p>
+        <div class="h-[270px] mt-3"><canvas id="chThresh" role="img" aria-label="Tỷ lệ vượt ngưỡng đường huyết theo thời điểm"></canvas></div>
+        <div class="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm font-semibold">
+          <span class="flex items-center gap-2"><span class="shp circle" style="background:var(--c1)"></span>Lúc đói ≥ 5,1 · 12 ca</span>
+          <span class="flex items-center gap-2"><span class="shp square" style="background:var(--c2)"></span>1 giờ ≥ 10,0 · 28 ca</span>
+          <span class="flex items-center gap-2"><span class="shp tri" style="background:var(--c3)"></span>2 giờ ≥ 8,5 · 49 ca</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hàng 2 -->
+    <div class="grid md:grid-cols-12 gap-4 mt-4">
+      <div class="glass tilt reveal md:col-span-7 p-7">
+        <div class="eyebrow" style="color:var(--c3)">Động học đường huyết (mmol/L)</div>
+        <p class="mute text-sm mt-1">Trung vị đạt đỉnh ở giờ thứ 1 (8,0) rồi giảm còn 7,3 ở giờ thứ 2.</p>
+        <div class="h-[300px] mt-3"><canvas id="chKinetic" role="img" aria-label="Động học đường huyết OGTT"></canvas></div>
+        <div class="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm font-semibold">
+          <span class="flex items-center gap-2"><span class="shp circle" style="background:var(--c1)"></span>Trung vị</span>
+          <span class="flex items-center gap-2"><span class="shp square" style="background:var(--lav)"></span>Khoảng tứ phân vị (25–75)</span>
+          <span class="flex items-center gap-2"><span class="shp tri" style="background:var(--c2)"></span>Ngưỡng chẩn đoán</span>
+        </div>
+      </div>
+      <div class="md:col-span-5 grid grid-cols-2 gap-4">
+        <div class="glass tilt reveal p-6 col-span-2">
+          <div class="eyebrow">Cấu trúc mẫu</div>
+          <div class="grid grid-cols-3 gap-3 mt-3 text-center">
+            <div><div class="num text-4xl" style="color:var(--c1)"><span class="count" data-to="63.2" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">tuổi 25–34</div></div>
+            <div><div class="num text-4xl" style="color:var(--c2)"><span class="count" data-to="60.3" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">ở đô thị</div></div>
+            <div><div class="num text-4xl" style="color:var(--c3)"><span class="count" data-to="60.3" data-dec="1">0</span>%</div><div class="text-xs mute mt-1">BMI bình thường</div></div>
+          </div>
+          <div class="text-xs mute mt-4">Trung vị tuổi 30 (IQR 25–33) · chiều cao 157 cm · BMI nền 21 kg/m²</div>
+        </div>
+        <div class="glass tilt reveal p-5">
+          <div class="eyebrow" style="color:var(--c4)">Tuổi (trung vị)</div>
+          <div class="flex items-baseline gap-2 mt-2"><span class="num text-4xl" style="color:var(--c4)">31</span><span class="mute text-sm">vs 29</span></div>
+          <p class="text-xs mute mt-1">nhóm mắc vs không mắc · p = 0,005</p>
+        </div>
+        <div class="glass tilt reveal p-5">
+          <div class="eyebrow" style="color:var(--c1)">Chiều cao (cm)</div>
+          <div class="flex items-baseline gap-2 mt-2"><span class="num text-4xl" style="color:var(--c1)">155</span><span class="mute text-sm">vs 158</span></div>
+          <p class="text-xs mute mt-1">nhóm mắc vs không mắc · p &lt; 0,001</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yếu tố liên quan -->
+    <div class="mt-20 reveal">
+      <div class="eyebrow">Yếu tố liên quan có ý nghĩa thống kê</div>
+      <h3 class="font-display font-bold text-3xl sm:text-4xl mt-2">Ba tín hiệu nguy cơ độc lập</h3>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-8">
+      <div class="glass tilt reveal p-7" style="border-top:4px solid var(--c1)">
+        <div class="flex items-center gap-2 eyebrow"><span class="shp circle" style="background:var(--c1)"></span>Tuổi mẹ ≥ 35</div>
+        <div class="num text-7xl mt-4" style="color:var(--c1)">×<span class="count" data-to="3.42" data-dec="2">0</span></div>
+        <p class="mute text-sm mt-3">so với nhóm &lt; 25 tuổi<br>KTC 95%: 1,19 – 10,18 · p = 0,011</p>
+      </div>
+      <div class="glass tilt reveal p-7" style="border-top:4px solid var(--c2)">
+        <div class="flex items-center gap-2 eyebrow" style="color:var(--c2)"><span class="shp square" style="background:var(--c2)"></span>Mẹ thấp hơn 1 cm</div>
+        <div class="num text-7xl mt-4" style="color:var(--c2)">×<span class="count" data-to="1.12" data-dec="2">0</span></div>
+        <p class="mute text-sm mt-3">nguy cơ mỗi cm giảm chiều cao<br>KTC 95%: 1,06 – 1,20 · p &lt; 0,001</p>
+      </div>
+      <div class="glass tilt reveal p-7" style="border-top:4px solid var(--c3)">
+        <div class="flex items-center gap-2 eyebrow" style="color:var(--c3)"><span class="shp tri" style="background:var(--c3)"></span>Tiền sử tăng huyết áp</div>
+        <div class="num text-7xl mt-4" style="color:var(--c3)">×<span class="count" data-to="11.34" data-dec="2">0</span></div>
+        <p class="mute text-sm mt-3">KTC 95%: 1,07 – 555,25 · p = 0,008<br><span class="chip mt-2">⚠ KTC rộng · chỉ 5 ca</span></p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-4 mt-4">
+      <div class="glass tilt reveal md:col-span-5 p-7">
+        <div class="eyebrow">Tỷ lệ mắc theo nhóm tuổi mẹ</div>
+        <p class="mute text-sm mt-1">Tăng dần theo tuổi · p = 0,005</p>
+        <div class="h-[270px] mt-3"><canvas id="chAge" role="img" aria-label="Tỷ lệ ĐTĐTK theo nhóm tuổi"></canvas></div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs font-semibold">
+          <span class="flex items-center gap-2"><span class="shp circle" style="background:var(--c1)"></span>&lt; 25 · 8/40</span>
+          <span class="flex items-center gap-2"><span class="shp square" style="background:var(--c2)"></span>25–34 · 35/151</span>
+          <span class="flex items-center gap-2"><span class="shp tri" style="background:var(--c3)"></span>≥ 35 · 22/48</span>
+        </div>
+      </div>
+      <div class="glass tilt reveal md:col-span-7 p-7">
+        <div class="eyebrow" style="color:var(--c4)">Tỷ số chênh hiệu chỉnh (OR) &amp; KTC 95% · thang log</div>
+        <p class="mute text-sm mt-1">Đường dọc nét đứt: OR = 1 (không liên quan). Khoảng không cắt đường này có ý nghĩa.</p>
+        <div class="h-[270px] mt-3"><canvas id="chForest" role="img" aria-label="Biểu đồ rừng tỷ số chênh"></canvas></div>
+      </div>
+    </div>
+
+    <div class="glass tilt reveal p-7 mt-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><div class="eyebrow" style="color:var(--c3)">Chưa thấy mối liên quan (p &gt; 0,05)</div><p class="mute text-sm mt-1">Phân tích đơn biến không ghi nhận khác biệt ở các yếu tố sau.</p></div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="chip">Nơi cư trú</span><span class="chip">Dân tộc</span><span class="chip">Học vấn</span><span class="chip">BMI nền</span><span class="chip">Tăng cân thai kỳ</span><span class="chip">Tuổi thai khi làm OGTT</span><span class="chip">PCOS</span><span class="chip">Tập thể dục</span><span class="chip">Stress</span><span class="chip">Tiền sử sản khoa bất thường</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KẾT LUẬN -->
+<section id="ket-luan" class="px-5 sm:px-8 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="eyebrow">04 · Kết luận &amp; tác giả</div>
+    <h2 class="kin font-display font-extrabold text-[clamp(2rem,5vw,3.6rem)] leading-tight mt-3 max-w-3xl">Sàng lọc OGTT thường quy, ưu tiên nhóm nguy cơ cao.</h2>
+
+    <div class="grid md:grid-cols-6 gap-4 mt-12">
+      <div class="glass tilt reveal md:col-span-3 p-8">
+        <div class="eyebrow">Kết luận</div>
+        <ul class="mt-4 space-y-4">
+          <li class="flex gap-3"><span class="shp circle mt-1.5" style="background:var(--c1)"></span><span><b>27,2%</b> thai phụ mắc ĐTĐTK (KTC 95%: 21,5 – 32,9%).</span></li>
+          <li class="flex gap-3"><span class="shp square mt-1.5" style="background:var(--c2)"></span><span>Mốc <b>2 giờ</b> sau uống vượt ngưỡng nhiều nhất: <b>20,5%</b>.</span></li>
+          <li class="flex gap-3"><span class="shp tri mt-1.5" style="background:var(--c3)"></span><span>Liên quan độc lập: <b>tuổi mẹ, chiều cao, tăng huyết áp</b>.</span></li>
+        </ul>
+      </div>
+      <div class="glass tilt reveal md:col-span-3 p-8" style="background:linear-gradient(135deg,rgba(159,216,195,.28),rgba(184,169,232,.22))">
+        <div class="eyebrow" style="color:var(--c3)">Kiến nghị</div>
+        <ul class="mt-4 space-y-4">
+          <li class="flex gap-3"><span class="num text-2xl" style="color:var(--c3)">1</span><span>Tầm soát thường quy bằng OGTT 75 g ở tuần thai 24–28; giám sát chặt nhóm &gt; 35 tuổi, thấp bé, có tăng huyết áp.</span></li>
+          <li class="flex gap-3"><span class="num text-2xl" style="color:var(--c3)">2</span><span>Nghiên cứu cỡ mẫu lớn hơn (thuần tập, bệnh chứng) để xác định rõ yếu tố nguy cơ.</span></li>
+        </ul>
+      </div>
+
+      <div class="glass tilt reveal md:col-span-6 p-8 sm:p-10 mt-2" id="author">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-4 flex md:justify-center">
+            <div class="w-40 h-40 rounded-[2.2rem] grid place-items-center font-display font-extrabold text-6xl text-white" style="background:linear-gradient(135deg,#7c6bd6,#d9719a 60%,#f6b8a2);box-shadow:0 24px 40px -18px rgba(124,107,214,.7)">NH</div>
+          </div>
+          <div class="md:col-span-8">
+            <div class="eyebrow">Tác giả</div>
+            <h3 class="font-display font-extrabold text-4xl mt-2">Nguyễn Lê Hoàng</h3>
+            <p class="mute mt-1">Sinh viên Kỹ thuật xét nghiệm y học · Khóa 2022</p>
+            <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 mt-6 text-sm">
+              <div><span class="block text-[11px] uppercase tracking-widest mute">Trường</span><b>Đại học Tây Nguyên · Khoa Y Dược</b></div>
+              <div><span class="block text-[11px] uppercase tracking-widest mute">Người hướng dẫn</span><b>ThS. Lê Thị Xuân Quyên</b></div>
+              <div><span class="block text-[11px] uppercase tracking-widest mute">Địa điểm nghiên cứu</span><b>BVĐK Thiện Hạnh, Đắk Lắk</b></div>
+              <div><span class="block text-[11px] uppercase tracking-widest mute">Hoàn thành</span><b>Tháng 6 năm 2026</b></div>
+            </div>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="web%20trung%20bay%20khoa%20luan%20HOANG%202026/Khoaluan_NguyenLeHoang_wtk.pdf">Đọc toàn văn khóa luận</a>
+              <a class="btn btn-ghost" href="#top">Về đầu trang ↑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="px-5 py-10 text-center text-sm mute border-t" style="border-color:var(--line)">
+  © 2026 Nguyễn Lê Hoàng · Trường Đại học Tây Nguyên · Dữ liệu trích từ khóa luận tốt nghiệp.
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  if(hasGsap) gsap.registerPlugin(ScrollTrigger);
+  var fmt = function(v,d){ return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+
+  /* ---------- Theme ---------- */
+  var root = document.documentElement, themeIco = document.getElementById('themeIco');
+  function syncIco(){ themeIco.textContent = root.classList.contains('dark') ? '☾' : '☀'; document.querySelector('meta[name=theme-color]').content = root.classList.contains('dark') ? '#14121c' : '#faf6f1'; }
+  syncIco();
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    root.classList.toggle('dark');
+    localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    syncIco(); buildCharts(false);
+  });
+
+  /* ---------- Counters ---------- */
+  function runCounter(el){
+    var to = parseFloat(el.dataset.to), d = parseInt(el.dataset.dec||'0',10);
+    if(!hasGsap || reduce){ el.textContent = fmt(to,d); return; }
+    var o = {v:0};
+    gsap.to(o,{v:to,duration:2,ease:'power3.out',onUpdate:function(){el.textContent=fmt(o.v,d);},onComplete:function(){el.textContent=fmt(to,d);}});
+  }
+  document.querySelectorAll('.count').forEach(function(el){
+    var d = parseInt(el.dataset.dec||'0',10);
+    el.textContent = fmt(0,d);
+    if(hasGsap) ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:function(){runCounter(el);}});
+    else el.textContent = fmt(parseFloat(el.dataset.to),d);
+  });
+
+  /* ---------- Kinetic typography ---------- */
+  function splitWords(node){
+    var out=[];
+    Array.from(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t) return;
+          if(/^\s+$/.test(t)){ out.push(document.createTextNode(' ')); return; }
+          var m=document.createElement('span');m.className='word-mask';
+          var w=document.createElement('span');w.className='word';w.textContent=t;m.appendChild(w);out.push(m);
+        });
+      } else if(n.nodeType===1){
+        var c=n.cloneNode(false);splitWords_into(n,c);out.push(c);
+      }
+    });
+    node.textContent='';out.forEach(function(x){node.appendChild(x);});
+  }
+  function splitWords_into(src,dst){
+    var tmp=document.createElement('span');tmp.innerHTML=src.innerHTML;splitWords(tmp);
+    while(tmp.firstChild) dst.appendChild(tmp.firstChild);
+  }
+  var heroTitle=document.getElementById('heroTitle');
+  var kins=[heroTitle].concat(Array.from(document.querySelectorAll('.kin')));
+  kins.forEach(function(el){ if(hasGsap && !reduce){ splitWords(el); } });
+
+  if(hasGsap && !reduce){
+    gsap.set('[data-hero]',{opacity:0,y:24});
+    var tl=gsap.timeline({delay:.15});
+    tl.from('#heroTitle .word',{yPercent:115,rotate:4,duration:1.1,ease:'expo.out',stagger:.07})
+      .to('[data-hero]',{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.1},'-=.7')
+      .from('#heroCards .glass',{opacity:0,y:50,scale:.9,duration:1,ease:'power3.out',stagger:.14},'-=.9');
+    kins.slice(1).forEach(function(el){
+      gsap.from(el.querySelectorAll('.word'),{yPercent:115,rotate:3,duration:1,ease:'expo.out',stagger:.04,scrollTrigger:{trigger:el,start:'top 85%',once:true}});
+    });
+    document.querySelectorAll('.reveal').forEach(function(el){
+      gsap.from(el,{opacity:0,y:60,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+    });
+    document.querySelectorAll('[data-float]').forEach(function(el){
+      var a=parseFloat(el.dataset.float);
+      gsap.to(el,{y:a,duration:3+Math.random()*1.5,ease:'sine.inOut',yoyo:true,repeat:-1});
+    });
+    document.querySelectorAll('.blob').forEach(function(b){
+      gsap.to(b,{y:parseFloat(b.dataset.par)*6,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:1.2}});
+    });
+    document.querySelectorAll('.bar-fill').forEach(function(b){
+      gsap.to(b,{width:b.dataset.w+'%',duration:1.6,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 95%',once:true}});
+    });
+    gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
+  } else {
+    document.querySelectorAll('.bar-fill').forEach(function(b){ b.style.width=b.dataset.w+'%'; });
+    document.getElementById('progress').style.transform='scaleX(0)';
+  }
+
+  /* ---------- 3D tilt ---------- */
+  if(window.matchMedia('(hover:hover)').matches && !reduce){
+    document.querySelectorAll('.tilt').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform='perspective(900px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateZ(0)';
+      });
+      el.addEventListener('mouseleave',function(){ el.style.transform=''; });
+    });
+  }
+
+  /* ---------- Timeline ---------- */
+  var STEPS=[
+    {t:'Thiết kế & địa điểm',tag:'Nghiên cứu cắt ngang mô tả',pts:[['Thời gian','Tháng 3 – tháng 5/2026'],['Địa điểm','Bệnh viện Đa khoa Thiện Hạnh, Đắk Lắk'],['Đạo đức','Được Hội đồng Khoa Y Dược và Ban Giám đốc BV chấp thuận']],big:'3 tháng',sub:'thu thập số liệu'},
+    {t:'Chọn mẫu',tag:'Chọn mẫu thuận tiện liên tục',pts:[['Công thức','Ước lượng một tỷ lệ: p = 0,17 · d = 0,05 · Z = 1,96 → n = 217'],['Dự trù +10%','217 × 1,1 → 239 thai phụ'],['Tiêu chuẩn chọn','≥ 18 tuổi, tuần thai 24–28, có chỉ định OGTT, tự nguyện'],['Loại trừ','ĐTĐ trước thai kỳ, bệnh/ thuốc ảnh hưởng chuyển hóa glucose, không hoàn thành OGTT']],big:'239',sub:'thai phụ'},
+    {t:'Thu thập thông tin',tag:'Phiếu khảo sát + hồ sơ',pts:[['Công cụ','Bộ câu hỏi có cấu trúc, đã thử nghiệm trên nhóm nhỏ'],['Nhóm biến','Nhân khẩu – xã hội, thể chất, tiền sử sản khoa & bệnh tật, lối sống'],['Kiểm soát sai lệch','Tập huấn, giám sát hàng tuần, đối chiếu sổ khám thai']],big:'5',sub:'nhóm biến số'},
+    {t:'Xét nghiệm OGTT 75 g',tag:'Nghiệm phẩm: huyết tương tĩnh mạch',pts:[['3 mốc lấy nghiệm phẩm','Lúc đói · 1 giờ · 2 giờ sau uống 75 g glucose'],['Phương pháp','Hexokinase – đo quang NADH 340/660 nm'],['Thiết bị','Beckman Coulter AU DxC 700 + nội kiểm 2 mức (±2SD, luật Westgard)'],['Chẩn đoán ĐTĐTK','≥ 1 mốc vượt: 5,1 · 10,0 · 8,5 mmol/L']],big:'3',sub:'mẫu / thai phụ'},
+    {t:'Phân tích số liệu',tag:'IBM SPSS 27.0',pts:[['Mô tả','Tần số, %, trung vị (IQR) sau kiểm định Kolmogorov–Smirnov'],['So sánh','χ² / Fisher, T-test / Mann–Whitney U'],['Mô hình','Hồi quy logistic đa biến → OR hiệu chỉnh, KTC 95%'],['Ý nghĩa','p < 0,05']],big:'p<0,05',sub:'mức ý nghĩa'}
+  ];
+  var panel=document.getElementById('stepPanel'),bar=document.getElementById('stepBar'),stepEls=Array.from(document.querySelectorAll('.step'));
+  function showStep(i){
+    stepEls.forEach(function(s,k){s.classList.toggle('active',k===i);});
+    bar.style.width=((i+1)*20)+'%';
+    var s=STEPS[i];
+    panel.innerHTML='<div class="panel"><div class="flex items-start justify-between gap-4"><div><div class="eyebrow">Bước '+(i+1)+' / 5</div><h3 class="font-display font-extrabold text-3xl mt-2">'+s.t+'</h3><span class="chip mt-3">'+s.tag+'</span></div><div class="text-right shrink-0"><div class="num text-5xl" style="color:var(--c1)">'+s.big+'</div><div class="text-xs mute mt-1">'+s.sub+'</div></div></div><dl class="mt-7 space-y-4">'+
+      s.pts.map(function(p,k){var shapes=['circle','square','tri','dia'],cols=['--c1','--c2','--c3','--c4'];return '<div class="flex gap-3"><span class="shp '+shapes[k%4]+' mt-1.5" style="background:var('+cols[k%4]+')"></span><div><dt class="text-xs uppercase tracking-widest mute font-bold">'+p[0]+'</dt><dd class="font-medium mt-0.5">'+p[1]+'</dd></div></div>';}).join('')+'</dl></div>';
+  }
+  stepEls.forEach(function(s){ s.addEventListener('click',function(){showStep(parseInt(s.dataset.i,10));}); s.addEventListener('mouseenter',function(){ if(window.matchMedia('(hover:hover)').matches) showStep(parseInt(s.dataset.i,10)); }); });
+  showStep(0);
+
+  /* ---------- Charts ---------- */
+  var charts=[];
+  function css(n){return getComputedStyle(root).getPropertyValue(n).trim();}
+  function drawShape(ctx,type,x,y,r,color,stroke){
+    ctx.save();ctx.fillStyle=color;ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.beginPath();
+    if(type==='circle'){ctx.arc(x,y,r,0,Math.PI*2);}
+    else if(type==='square'){ctx.rect(x-r,y-r,r*2,r*2);}
+    else{ctx.moveTo(x,y-r*1.15);ctx.lineTo(x+r*1.1,y+r*.85);ctx.lineTo(x-r*1.1,y+r*.85);ctx.closePath();}
+    ctx.fill();ctx.stroke();ctx.restore();
+  }
+  var shapeTop={id:'shapeTop',afterDatasetsDraw:function(chart,a,o){
+    if(!o||!o.types)return;var m=chart.getDatasetMeta(0),ctx=chart.ctx;
+    m.data.forEach(function(el,i){drawShape(ctx,o.types[i],el.x,el.y-16,7,o.colors[i],o.stroke);
+      ctx.save();ctx.fillStyle=o.text;ctx.font='700 13px "Plus Jakarta Sans"';ctx.textAlign='center';ctx.fillText(o.labels[i],el.x,el.y-32);ctx.restore();});
+  }};
+  var forestPlugin={id:'forest',afterDatasetsDraw:function(chart,a,o){
+    if(!o)return;var ctx=chart.ctx,x=chart.scales.x,m=chart.getDatasetMeta(0);
+    ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle=o.ref;ctx.lineWidth=1.5;ctx.beginPath();
+    var rx=x.getPixelForValue(1);ctx.moveTo(rx,chart.chartArea.top);ctx.lineTo(rx,chart.chartArea.bottom);ctx.stroke();ctx.restore();
+    m.data.forEach(function(el,i){var px=x.getPixelForValue(o.or[i]);drawShape(ctx,o.types[i],px,el.y,8,o.colors[i],o.stroke);
+      ctx.save();ctx.fillStyle=o.text;ctx.font='700 12px "Plus Jakarta Sans"';ctx.textAlign='center';ctx.fillText('OR '+fmt(o.or[i],2),px,el.y-16);ctx.restore();});
+  }};
+
+  function buildCharts(animate){
+    if(typeof Chart==='undefined')return;
+    charts.forEach(function(c){c.destroy();});charts=[];
+    var c1=css('--c1'),c2=css('--c2'),c3=css('--c3'),c4=css('--c4'),ink=css('--ink'),mute=css('--mute'),line=css('--line'),lav=css('--lav'),bg=css('--bg');
+    var ani=(animate&&!reduce)?{duration:1600,easing:'easeOutQuart'}:false;
+    Chart.defaults.font.family='"Plus Jakarta Sans",system-ui,sans-serif';Chart.defaults.color=mute;
+    var tip={backgroundColor:ink,titleColor:bg,bodyColor:bg,padding:12,cornerRadius:12,displayColors:true,usePointStyle:true,boxPadding:4};
+    var grid={color:line},noGrid={display:false};
+
+    // Donut
+    charts.push(new Chart(document.getElementById('chDonut'),{type:'doughnut',
+      data:{labels:['Mắc ĐTĐTK','Không mắc'],datasets:[{data:[65,174],backgroundColor:[c1,lav],borderColor:bg,borderWidth:4,hoverOffset:10,borderRadius:8}]},
+      options:{cutout:'74%',animation:ani,plugins:{legend:{display:false},tooltip:Object.assign({},tip,{callbacks:{label:function(c){return ' '+c.label+': '+c.raw+' ca ('+fmt(c.raw/239*100,1)+'%)';}}})}}}));
+
+    // Threshold: line with distinct point shapes
+    var tcols=[c1,c2,c3];
+    charts.push(new Chart(document.getElementById('chThresh'),{type:'line',
+      data:{labels:['Lúc đói','1 giờ sau uống','2 giờ sau uống'],datasets:[{data:[5.0,11.7,20.5],borderColor:ink,borderWidth:2,tension:.35,fill:true,
+        backgroundColor:function(ctx){var a=ctx.chart.chartArea;if(!a)return 'transparent';var g=ctx.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,c1+'55');g.addColorStop(1,c1+'00');return g;},
+        pointStyle:['circle','rect','triangle'],pointRadius:[11,11,13],pointHoverRadius:[14,14,16],pointBackgroundColor:tcols,pointBorderColor:bg,pointBorderWidth:3}]},
+      options:{animation:ani,maintainAspectRatio:false,layout:{padding:{top:16,right:12}},scales:{y:{beginAtZero:true,max:25,grid:grid,border:{display:false},ticks:{callback:function(v){return v+'%';}}},x:{grid:noGrid}},
+        plugins:{legend:{display:false},tooltip:Object.assign({},tip,{callbacks:{label:function(c){return ' '+fmt(c.raw,1)+'% ('+[12,28,49][c.dataIndex]+' ca)';}}})}}}));
+
+    // Kinetic: IQR floating bars + median + threshold
+    charts.push(new Chart(document.getElementById('chKinetic'),{data:{labels:['Lúc đói','1 giờ','2 giờ'],datasets:[
+      {type:'bar',label:'IQR (25–75)',data:[[4.1,4.6],[6.9,9.1],[6.4,8.3]],backgroundColor:lav+'aa',borderColor:c1,borderWidth:1.5,borderRadius:10,borderSkipped:false,barPercentage:.5,order:3},
+      {type:'line',label:'Trung vị',data:[4.3,8.0,7.3],borderColor:c1,borderWidth:3,tension:.35,pointStyle:'circle',pointRadius:9,pointBackgroundColor:c1,pointBorderColor:bg,pointBorderWidth:3,order:1},
+      {type:'line',label:'Ngưỡng chẩn đoán',data:[5.1,10.0,8.5],borderColor:c2,borderDash:[6,6],borderWidth:2,tension:0,pointStyle:'triangle',pointRadius:9,pointBackgroundColor:c2,pointBorderColor:bg,pointBorderWidth:2,order:2}]},
+      options:{animation:ani,maintainAspectRatio:false,scales:{y:{min:0,max:12,grid:grid,border:{display:false},title:{display:true,text:'mmol/L'}},x:{grid:noGrid}},
+        plugins:{legend:{display:false},tooltip:tip}}}));
+
+    // Age bars with shapes
+    charts.push(new Chart(document.getElementById('chAge'),{type:'bar',
+      data:{labels:['< 25 tuổi','25 – 34','≥ 35'],datasets:[{data:[20.0,23.2,45.8],backgroundColor:[c1+'cc',c2+'cc',c3+'cc'],borderColor:[c1,c2,c3],borderWidth:2,borderRadius:14,borderSkipped:false,barPercentage:.62}]},
+      options:{animation:ani,maintainAspectRatio:false,layout:{padding:{top:44}},scales:{y:{beginAtZero:true,max:60,grid:grid,border:{display:false},ticks:{callback:function(v){return v+'%';}}},x:{grid:noGrid}},
+        plugins:{legend:{display:false},shapeTop:{types:['circle','square','tri'],colors:[c1,c2,c3],stroke:bg,text:ink,labels:['20,0%','23,2%','45,8%']},
+          tooltip:Object.assign({},tip,{callbacks:{label:function(c){return ' '+fmt(c.raw,1)+'% mắc ('+['8/40','35/151','22/48'][c.dataIndex]+')';}}})}},plugins:[shapeTop]}));
+
+    // Forest plot (log scale)
+    charts.push(new Chart(document.getElementById('chForest'),{type:'bar',
+      data:{labels:['Tuổi ≥ 35 (vs < 25)','Chiều cao (giảm 1 cm)','Tiền sử tăng huyết áp'],datasets:[{data:[[1.19,10.18],[1.06,1.20],[1.07,555.25]],backgroundColor:[c1+'55',c2+'55',c3+'55'],borderColor:[c1,c2,c3],borderWidth:2,borderRadius:8,borderSkipped:false,barThickness:16}]},
+      options:{indexAxis:'y',animation:ani,maintainAspectRatio:false,layout:{padding:{right:16}},scales:{x:{type:'logarithmic',min:0.5,max:1000,grid:grid,border:{display:false},ticks:{callback:function(v){return [0.5,1,2,5,10,20,50,100,200,500,1000].indexOf(v)>-1?v:'';}}},y:{grid:noGrid}},
+        plugins:{legend:{display:false},forest:{or:[3.42,1.12,11.34],types:['circle','square','tri'],colors:[c1,c2,c3],stroke:bg,text:ink,ref:ink},
+          tooltip:Object.assign({},tip,{callbacks:{label:function(c){return ' KTC 95%: '+fmt(c.raw[0],2)+' – '+fmt(c.raw[1],2);}}})}},plugins:[forestPlugin]}));
+  }
+  if(typeof Chart!=='undefined'){
+    // build when results section first approaches viewport so animation is visible
+    var built=false;
+    function first(){ if(built)return; built=true; buildCharts(true); }
+    if(hasGsap) ScrollTrigger.create({trigger:'#ket-qua',start:'top 80%',once:true,onEnter:first}); else first();
+    // fallback if user jumps/refreshes mid-page
+    window.addEventListener('load',function(){ if(!built && document.getElementById('ket-qua').getBoundingClientRect().top < innerHeight) first(); });
+  }
+  window.addEventListener('load',function(){ if(hasGsap) ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
